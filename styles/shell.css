@@ -55,59 +55,13 @@ a {
   height: 771px;
   z-index: 1;
   overflow: hidden;
-  opacity: 0.78;
 }
 
-.hero-specimen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 62% 32%, var(--color-accent-green) 0 8%, var(--color-bg-base) 9% 10%, var(--color-accent-green) 11% 16%, var(--color-bg-base) 17% 100%),
-    radial-gradient(ellipse at 59% 44%, var(--color-accent-green-bright) 0 18%, var(--color-bg-base) 54% 100%);
-  opacity: 0.36;
-}
-
-.hero-specimen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(0deg, var(--color-bg-base) 0 7px, var(--color-border-hairline) 8px 9px),
-    repeating-linear-gradient(90deg, var(--color-bg-base) 0 11px, var(--color-border-hairline) 12px 13px);
-  opacity: 0.18;
-  mix-blend-mode: screen;
-}
-
-.hero-specimen__crown,
-.hero-specimen__stem {
-  position: absolute;
+.hero-specimen img {
   display: block;
-  background: var(--color-accent-green);
-  opacity: 0.38;
-  filter: blur(2px);
-}
-
-.hero-specimen__crown {
-  left: 37%;
-  top: 13%;
-  width: 48%;
-  height: 48%;
-  border-radius: 48% 52% 42% 58%;
-  box-shadow:
-    -142px 44px 0 -34px var(--color-accent-green),
-    132px 30px 0 -30px var(--color-accent-green),
-    -24px -42px 0 -18px var(--color-accent-green-bright),
-    92px -24px 0 -26px var(--color-accent-green-bright);
-}
-
-.hero-specimen__stem {
-  left: 49%;
-  top: 51%;
-  width: 17%;
-  height: 49%;
-  border-radius: 38% 42% 0 0;
-  transform: skewX(-8deg);
+  width: 1180px;
+  height: 771px;
+  object-fit: contain;
 }
 
 .hero-topbar {
@@ -176,23 +130,6 @@ a {
   top: 22px;
   width: 30px;
   height: 30px;
-  border: 1px solid var(--color-border-green-soft);
-  border-radius: 50%;
-}
-
-.hero-rail__seal::before,
-.hero-rail__seal::after {
-  content: "";
-  position: absolute;
-  left: 7px;
-  top: 14px;
-  width: 14px;
-  height: 1px;
-  background: var(--color-border-green-soft);
-}
-
-.hero-rail__seal::after {
-  transform: rotate(90deg);
 }
 
 .hero-rail__code {
@@ -207,44 +144,16 @@ a {
   transform-origin: left top;
 }
 
-.hero-rail__globe,
-.hero-globe {
-  position: absolute;
-  border: 1px solid var(--color-border-green);
-  border-radius: 50%;
-}
-
 .hero-rail__globe {
-  left: 13px;
-  top: 240px;
-  width: 30px;
-  height: 30px;
-  opacity: 0.72;
-}
-
-.hero-rail__globe::before,
-.hero-rail__globe::after,
-.hero-globe::before,
-.hero-globe::after {
-  content: "";
   position: absolute;
-  background: var(--color-border-green);
-}
-
-.hero-rail__globe::before,
-.hero-globe::before {
-  left: 5px;
-  right: 5px;
-  top: 50%;
-  height: 1px;
-}
-
-.hero-rail__globe::after,
-.hero-globe::after {
-  top: 5px;
-  bottom: 5px;
-  left: 50%;
-  width: 1px;
+  left: 13px;
+  top: 230px;
+  width: 30px;
+  height: 45px;
+  opacity: 0.72;
+  background: var(--color-accent-green);
+  -webkit-mask: url("../assets/world.png") center / contain no-repeat;
+  mask: url("../assets/world.png") center / contain no-repeat;
 }
 
 .hero-rail__tally {
@@ -298,11 +207,14 @@ a {
 }
 
 .hero-globe {
+  position: absolute;
   left: -39px;
-  top: 1px;
+  top: -11px;
   width: 33px;
-  height: 21px;
-  border-radius: 50%;
+  height: 45px;
+  background: var(--color-accent-green);
+  -webkit-mask: url("../assets/world.png") center / contain no-repeat;
+  mask: url("../assets/world.png") center / contain no-repeat;
 }
 
 .hero-copy__tagline {
@@ -504,64 +416,7 @@ a {
   width: 279px;
   height: 186px;
   z-index: 7;
-  padding: 59px 30px 23px 66px;
-  background: color-mix(in srgb, var(--color-text-primary) 42%, var(--color-bg-raise));
-  color: var(--color-bg-base);
-  transform: rotate(-4deg);
-  box-shadow: 0 0 0 1px var(--color-border-hairline);
-}
-
-.hero-note::before,
-.hero-note::after {
-  content: "";
-  position: absolute;
-  top: 13px;
-  width: 72px;
-  height: 14px;
-  background: color-mix(in srgb, var(--color-text-primary) 55%, var(--color-bg-raise));
-  opacity: 0.72;
-}
-
-.hero-note::before {
-  left: 18px;
-  transform: rotate(5deg);
-}
-
-.hero-note::after {
-  right: 21px;
-  transform: rotate(-6deg);
-}
-
-.hero-note p {
-  margin: 0;
-}
-
-.hero-note small {
-  position: absolute;
-  left: 66px;
-  bottom: 22px;
-  font: inherit;
-}
-
-.hero-note__eye {
-  position: absolute;
-  left: 29px;
-  top: 62px;
-  width: 24px;
-  height: 12px;
-  border: 1px solid var(--color-bg-base);
-  border-radius: 50%;
-}
-
-.hero-note__eye::before {
-  content: "";
-  position: absolute;
-  left: 9px;
-  top: 3px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-bg-base);
+  object-fit: contain;
 }
 
 .hero-scrollcue {
