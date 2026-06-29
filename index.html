@@ -9,7 +9,77 @@
     <link rel="stylesheet" href="styles/stage.css">
   </head>
   <body>
-    <main class="t-display" style="color: var(--color-accent-green);">ABA</main>
+    <main>
+      <section class="hero-shell" aria-labelledby="hero-title">
+        <div class="hero-shell__canvas">
+          <div class="hero-specimen" aria-label="assets/hero-broccoli placeholder" role="img">
+            <div class="hero-specimen__crown" aria-hidden="true"></div>
+            <div class="hero-specimen__stem" aria-hidden="true"></div>
+          </div>
+
+          <header class="hero-topbar" aria-label="Visitor status">
+            <p class="hero-topbar__entry t-micro">WELCOME, VISITOR.<br>YOU ARE NOT SUPPOSED TO BE HERE.</p>
+            <p class="hero-topbar__est t-micro"><span>////</span><strong>EST. 2008</strong><span>////</span></p>
+            <p class="hero-topbar__network t-micro">ANONYMOUS NETWORK<br><span>199.***.***.***</span></p>
+          </header>
+
+          <aside class="hero-rail" aria-hidden="true">
+            <div class="hero-rail__seal"></div>
+            <p class="hero-rail__code t-caption">BRC-001</p>
+            <div class="hero-rail__globe"></div>
+            <p class="hero-rail__tally t-micro">_ _ _ _ _ _ _ _ _</p>
+            <div class="hero-rail__barcode"></div>
+          </aside>
+
+          <div class="hero-copy">
+            <h1 id="hero-title" class="hero-copy__mark t-hero">ABA</h1>
+            <p class="hero-copy__name t-lead"><span class="hero-globe" aria-hidden="true"></span>ANTI BROCCOLI ASSOCIATION</p>
+            <p class="hero-copy__tagline t-title">WE'VE BEEN WATCHING BROCCOLI<br>FOR 18 YEARS.</p>
+            <div class="hero-copy__rule" aria-hidden="true"></div>
+            <a class="hero-join t-lead" href="#join"><span>Join in</span></a>
+          </div>
+
+          <div class="hero-corner-frame" aria-hidden="true"></div>
+          <div class="hero-crosshair" aria-hidden="true">
+            <span></span>
+          </div>
+
+          <aside class="hero-specimen-panel" aria-label="Specimen information">
+            <h2 class="t-caption">SPECIMEN #003</h2>
+            <dl class="t-micro">
+              <div>
+                <dt>STATUS:</dt>
+                <dd>UNKNOWN</dd>
+              </div>
+              <div>
+                <dt>THREAT:</dt>
+                <dd>POSSIBLE</dd>
+              </div>
+              <div>
+                <dt>LAST SEEN:</dt>
+                <dd>2026.06.28</dd>
+              </div>
+              <div>
+                <dt>LOCATION:</dt>
+                <dd>SCHOOL CAFETERIA</dd>
+              </div>
+            </dl>
+          </aside>
+
+          <aside class="hero-note t-micro" aria-label="Recovered note">
+            <span class="hero-note__eye" aria-hidden="true"></span>
+            <p>THE TRUTH IS<br>ALREADY INSIDE<br>YOUR SYSTEM.</p>
+            <small>--ABA-18-92-0527</small>
+          </aside>
+
+          <div class="hero-scrollcue" aria-hidden="true">
+            <span class="hero-scrollcue__arrow t-lead">&#8595;</span>
+            <span class="hero-scrollcue__label t-micro">SCROLL DOWN</span>
+          </div>
+        </div>
+      </section>
+      <span id="join" class="hero-join-target" aria-hidden="true"></span>
+    </main>
     <script src="scripts/shell.js"></script>
     <script src="scripts/stage.js"></script>
   </body>
