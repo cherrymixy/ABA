@@ -1,0 +1,91 @@
+@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Teko:wght@400&display=swap");
+
+:root {
+  --color-bg-base: rgb(7 7 8);
+  --color-bg-raise: rgb(14 15 12);
+  --color-accent-green: rgb(106 156 28);
+  --color-accent-green-bright: rgb(117 177 25);
+  --color-accent-red: rgb(212 42 30);
+  --color-text-primary: rgb(148 146 133);
+  --color-text-muted: rgb(77 76 70);
+  --color-border-green: rgb(106 156 28);
+  --color-border-green-soft: rgb(117 177 25 / 0.501960814);
+  --color-border-hairline: rgb(148 146 133 / 0.2);
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  --spacing-4xl: 48px;
+  --spacing-5xl: 64px;
+
+  --radius-none: 0;
+  --radius-xs: 2px;
+}
+
+.t-hero {
+  font-family: "Teko", sans-serif;
+  font-size: 320px;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.t-display {
+  font-family: "Teko", sans-serif;
+  font-size: 120px;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.t-title {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.t-lead {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.t-body {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.t-label {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: 0.18em;
+}
+
+.t-caption {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.33;
+  letter-spacing: -0.04em;
+}
+
+.t-micro {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
