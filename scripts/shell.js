@@ -2,14 +2,16 @@ const heroShell = document.querySelector(".hero-shell");
 const heroSize = {
   width: 1536,
   height: 771,
+  top: 68,
+  left: 55,
 };
 
 function setHeroScale() {
   if (!heroShell) return;
 
   const scale = Math.min(
-    window.innerWidth / heroSize.width,
-    window.innerHeight / heroSize.height,
+    (window.innerWidth - heroSize.left) / (heroSize.width - heroSize.left),
+    (window.innerHeight - heroSize.top) / (heroSize.height - heroSize.top),
   );
 
   heroShell.style.setProperty("--hero-scale", scale.toFixed(4));
