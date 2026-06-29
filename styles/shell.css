@@ -18,19 +18,23 @@ a {
 }
 
 .hero-shell {
+  --hero-scale: 1;
+
   position: relative;
+  height: 100vh;
   min-height: 100vh;
   overflow: hidden;
   background: var(--color-bg-base);
 }
 
 .hero-shell__canvas {
-  position: relative;
+  position: absolute;
   left: 50%;
+  top: 50%;
   width: 1536px;
   height: 771px;
-  min-height: 100vh;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%) scale(var(--hero-scale));
+  transform-origin: center;
   overflow: hidden;
   background: var(--color-bg-base);
   isolation: isolate;
