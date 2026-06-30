@@ -241,6 +241,248 @@
   left: auto;
   top: auto;
   margin-top: var(--spacing-4xl);
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-align: left;
+}
+
+.join-terminal[hidden],
+.join-step[hidden] {
+  display: none;
+}
+
+.join-terminal {
+  width: min(100%, calc(var(--spacing-5xl) * 12));
+  margin-top: var(--spacing-4xl);
+  border: thin solid var(--color-border-green);
+  background: var(--color-bg-raise);
+  color: var(--color-text-primary);
+}
+
+.join-terminal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  border-bottom: thin solid var(--color-border-green);
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  color: var(--color-accent-green);
+}
+
+.join-terminal__header p,
+.join-prompt,
+.join-copy,
+.join-label,
+.join-feedback,
+.join-receipt {
+  margin: 0;
+}
+
+.join-step {
+  padding: var(--spacing-2xl);
+}
+
+.join-prompt {
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+}
+
+.join-copy {
+  max-width: calc(var(--spacing-5xl) * 8);
+  margin-top: var(--spacing-lg);
+  color: var(--color-text-muted);
+}
+
+.join-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-3xl);
+}
+
+.join-option {
+  position: relative;
+  display: grid;
+  min-height: calc(var(--spacing-5xl) * 3);
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--spacing-sm);
+  border: thin solid var(--color-border-hairline);
+  padding: var(--spacing-lg);
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.join-option::before {
+  content: "";
+  position: absolute;
+  left: var(--spacing-sm);
+  top: var(--spacing-sm);
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
+  border-left: thin solid var(--color-border-hairline);
+  border-top: thin solid var(--color-border-hairline);
+}
+
+.join-option:hover,
+.join-option:focus-visible,
+.join-option.is-selected {
+  border-color: var(--color-border-green);
+  color: var(--color-accent-green);
+  outline: none;
+}
+
+.join-option.is-rejected {
+  color: var(--color-text-muted);
+}
+
+.join-option__visual {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: thin solid var(--color-border-hairline);
+  background:
+    linear-gradient(transparent 0 49%, var(--color-border-hairline) 49% 51%, transparent 51%),
+    linear-gradient(90deg, transparent 0 49%, var(--color-border-hairline) 49% 51%, transparent 51%),
+    var(--color-bg-base);
+}
+
+.join-option__visual--broccoli {
+  background:
+    radial-gradient(circle at 34% 28%, var(--color-accent-green) 0 12%, transparent 13%),
+    radial-gradient(circle at 50% 20%, var(--color-accent-green) 0 14%, transparent 15%),
+    radial-gradient(circle at 66% 29%, var(--color-accent-green) 0 12%, transparent 13%),
+    linear-gradient(90deg, transparent 0 43%, var(--color-text-muted) 43% 57%, transparent 57%),
+    linear-gradient(transparent 0 55%, var(--color-text-muted) 55% 82%, transparent 82%),
+    var(--color-bg-base);
+}
+
+.join-option__visual--pepper {
+  background:
+    radial-gradient(ellipse at 50% 58%, transparent 0 28%, var(--color-text-muted) 29% 32%, transparent 33%),
+    radial-gradient(ellipse at 36% 54%, var(--color-text-muted) 0 22%, transparent 23%),
+    radial-gradient(ellipse at 62% 54%, var(--color-text-muted) 0 22%, transparent 23%),
+    linear-gradient(90deg, transparent 0 46%, var(--color-accent-green) 46% 54%, transparent 54%),
+    var(--color-bg-base);
+}
+
+.join-option__visual--tomato {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 54%, var(--color-text-muted) 0 34%, transparent 35%),
+    linear-gradient(45deg, transparent 0 45%, var(--color-accent-green) 45% 55%, transparent 55%),
+    linear-gradient(135deg, transparent 0 45%, var(--color-accent-green) 45% 55%, transparent 55%),
+    var(--color-bg-base);
+}
+
+.join-option__visual--cilantro {
+  background:
+    radial-gradient(ellipse at 32% 35%, var(--color-text-muted) 0 10%, transparent 11%),
+    radial-gradient(ellipse at 50% 26%, var(--color-text-muted) 0 10%, transparent 11%),
+    radial-gradient(ellipse at 68% 35%, var(--color-text-muted) 0 10%, transparent 11%),
+    radial-gradient(ellipse at 38% 55%, var(--color-text-muted) 0 10%, transparent 11%),
+    radial-gradient(ellipse at 62% 55%, var(--color-text-muted) 0 10%, transparent 11%),
+    linear-gradient(90deg, transparent 0 49%, var(--color-text-muted) 49% 51%, transparent 51%),
+    var(--color-bg-base);
+}
+
+.join-option__index,
+.join-option__meta,
+.join-feedback,
+.join-label,
+.join-receipt {
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.join-option__label {
+  align-self: end;
+}
+
+.join-feedback {
+  min-height: calc(var(--spacing-lg) * 2);
+  margin-top: var(--spacing-lg);
+}
+
+.join-feedback.is-approved,
+.join-complete .join-prompt,
+.join-receipt {
+  color: var(--color-accent-green);
+}
+
+.join-form {
+  max-width: calc(var(--spacing-5xl) * 8);
+}
+
+.join-label {
+  display: block;
+  margin-top: var(--spacing-3xl);
+}
+
+.join-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+}
+
+.join-input,
+.join-submit,
+.join-back {
+  border: thin solid var(--color-border-green);
+  background: var(--color-bg-base);
+  color: var(--color-accent-green);
+  font: inherit;
+}
+
+.join-input {
+  min-width: 0;
+  padding: var(--spacing-lg);
+}
+
+.join-submit,
+.join-back {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.join-back {
+  margin-top: var(--spacing-lg);
+  border-color: var(--color-border-hairline);
+  color: var(--color-text-muted);
+}
+
+.join-input:focus-visible,
+.join-submit:focus-visible,
+.join-back:focus-visible {
+  outline: thin solid var(--color-accent-green-bright);
+  outline-offset: var(--spacing-xs);
+}
+
+.join-submit:hover,
+.join-submit:focus-visible,
+.join-back:hover,
+.join-back:focus-visible {
+  background: var(--color-accent-green);
+  color: var(--color-bg-base);
+}
+
+.join-complete {
+  max-width: calc(var(--spacing-5xl) * 8);
+}
+
+.join-complete .join-copy {
+  color: var(--color-text-primary);
+}
+
+.join-receipt {
+  margin-top: var(--spacing-3xl);
 }
 
 @media (max-width: 56.25rem) {
@@ -276,6 +518,26 @@
   }
 
   .evidence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .join-terminal__header,
+  .join-form__row {
+    display: block;
+  }
+
+  .join-terminal__header p + p,
+  .join-submit {
+    margin-top: var(--spacing-md);
+  }
+
+  .join-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 32rem) {
+  .join-options {
     grid-template-columns: 1fr;
   }
 }

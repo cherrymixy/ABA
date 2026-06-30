@@ -177,6 +177,98 @@ function initTurn() {
   observer.observe(turn);
 }
 
+function initJoinFlow() {
+  const startButton = document.querySelector("[data-join-start]");
+  const panel = document.querySelector("[data-join-panel]");
+  const options = Array.from(document.querySelectorAll("[data-suspect]"));
+  const feedback = document.querySelector("[data-join-feedback]");
+  const nicknameForm = document.querySelector("[data-join-step='nickname']");
+  const nicknameInput = document.querySelector("#join-nickname");
+  const backButton = document.querySelector("[data-join-back]");
+  const aliasTarget = document.querySelector("[data-join-alias]");
+  const steps = Array.from(document.querySelectorAll("[data-join-step]"));
+
+  if (!startButton || !panel || !options.length || !nicknameForm || !nicknameInput) {
+    return;
+  }
+
+  const showStep = (name) => {
+    steps.forEach((step) => {
+      step.hidden = step.dataset.joinStep !== name;
+      step.classList.toggle("is-active", step.dataset.joinStep === name);
+    });
+  };
+
+  const setSelectedOption = (selectedOption) => {
+    options.forEach((option) => {
+      const isSelected = option === selectedOption;
+      option.classList.toggle("is-selected", isSelected);
+      option.classList.remove("is-rejected");
+      option.setAttribute("aria-pressed", String(isSelected));
+    });
+  };
+
+  startButton.addEventListener("click", () => {
+    panel.hidden = false;
+    feedback.classList.remove("is-approved");
+    feedback.textContent = "";
+    nicknameInput.value = "";
+    nicknameInput.setCustomValidity("");
+    options.forEach((option) => {
+      option.classList.remove("is-selected", "is-rejected");
+      option.setAttribute("aria-pressed", "false");
+    });
+    showStep("challenge");
+    options[0].focus();
+  });
+
+  options.forEach((option) => {
+    option.addEventListener("click", () => {
+      setSelectedOption(option);
+
+      if (option.dataset.suspect !== "broccoli") {
+        option.classList.add("is-rejected");
+        feedback.classList.remove("is-approved");
+        feedback.textContent = "현재 감시 대상이 아닙니다. 다시 보십시오.";
+        return;
+      }
+
+      feedback.classList.add("is-approved");
+      feedback.textContent = "일치. 익명 접수 창을 엽니다.";
+      showStep("nickname");
+      nicknameInput.focus();
+    });
+  });
+
+  backButton?.addEventListener("click", () => {
+    feedback.classList.remove("is-approved");
+    feedback.textContent = "";
+    showStep("challenge");
+    options[0].focus();
+  });
+
+  nicknameInput.addEventListener("input", () => {
+    nicknameInput.setCustomValidity("");
+  });
+
+  nicknameForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const nickname = nicknameInput.value.trim();
+
+    if (!nickname) {
+      nicknameInput.setCustomValidity("닉네임만 남기십시오.");
+    }
+
+    if (!nicknameInput.reportValidity()) {
+      return;
+    }
+
+    aliasTarget.textContent = nickname;
+    showStep("complete");
+  });
+}
+
 initLenis();
 initReveal();
 initTurn();
+initJoinFlow();
