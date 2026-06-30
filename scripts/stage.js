@@ -4,7 +4,6 @@ const revealSelectors = [
   ".stage-manifesto__note",
   ".stage-evidence .stage-section__head",
   ".evidence-card",
-  ".stage-turn",
   ".stage-join .stage-kicker",
   ".stage-join__title",
   ".stage-join__button",
@@ -86,7 +85,7 @@ function initReveal() {
       });
     },
     {
-      rootMargin: "0px 0px -12% 0px",
+      rootMargin: "0% 0% -12% 0%",
       threshold: 0.2,
     },
   );
@@ -94,4 +93,31 @@ function initReveal() {
   targets.forEach((target) => observer.observe(target));
 }
 
+function initTurn() {
+  const turn = document.querySelector(".stage-turn");
+
+  if (!turn) {
+    return;
+  }
+
+  if (reducedMotionQuery.matches || !("IntersectionObserver" in window)) {
+    turn.classList.add("revealed");
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        turn.classList.toggle("revealed", entry.intersectionRatio > 0.55);
+      });
+    },
+    {
+      threshold: [0, 0.25, 0.55, 0.75, 1],
+    },
+  );
+
+  observer.observe(turn);
+}
+
 initReveal();
+initTurn();

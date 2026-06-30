@@ -1,11 +1,13 @@
 .stage {
   color: var(--color-text-primary);
+  min-width: 0;
 }
 
 .stage-section {
   min-height: 100vh;
+  min-width: 0;
   padding: var(--spacing-5xl);
-  border-bottom: 1px solid var(--color-border-hairline);
+  border-bottom: thin solid var(--color-border-hairline);
 }
 
 .stage-kicker {
@@ -21,13 +23,13 @@
 }
 
 .stage-manifesto__quote {
-  max-width: 900px;
+  max-width: calc(var(--spacing-5xl) * 14);
   margin: 0;
   color: var(--color-accent-green);
 }
 
 .stage-manifesto__note {
-  max-width: 420px;
+  max-width: calc(var(--spacing-5xl) * 6.5);
   margin: var(--spacing-4xl) 0 0;
   color: var(--color-text-muted);
 }
@@ -54,8 +56,8 @@
 
 .evidence-card {
   position: relative;
-  min-height: 168px;
-  border: 1px solid var(--color-border-green);
+  min-height: calc(var(--spacing-5xl) * 2 + var(--spacing-3xl) + var(--spacing-sm));
+  border: thin solid var(--color-border-green);
   padding: var(--spacing-2xl);
   background: var(--color-bg-base);
   color: var(--color-text-primary);
@@ -68,8 +70,8 @@
   top: var(--spacing-md);
   width: var(--spacing-xl);
   height: var(--spacing-xl);
-  border-left: 1px solid var(--color-border-green);
-  border-top: 1px solid var(--color-border-green);
+  border-left: thin solid var(--color-border-green);
+  border-top: thin solid var(--color-border-green);
 }
 
 .evidence-card__index {
@@ -97,15 +99,128 @@
 }
 
 .stage-turn {
+  display: block;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.stage-turn__sticky {
+  position: sticky;
+  top: 0;
   display: grid;
   min-height: 100vh;
   align-content: center;
+  padding: var(--spacing-5xl);
 }
 
-.stage-turn h2 {
+.stage-turn__copy {
+  display: grid;
+  max-width: calc(var(--spacing-5xl) * 13);
+  min-width: 0;
+  gap: var(--spacing-3xl);
+}
+
+.stage-turn__third,
+.stage-turn__redaction,
+.stage-turn__second {
   margin: 0;
-  color: var(--color-text-muted);
+}
+
+.stage-turn__third {
+  color: var(--color-text-primary);
   text-transform: uppercase;
+  transition:
+    opacity 420ms ease,
+    filter 420ms ease;
+}
+
+.stage-turn__redaction {
+  width: max-content;
+  color: var(--color-text-primary);
+  transform-origin: left center;
+  transition:
+    opacity 320ms ease,
+    transform 420ms ease;
+}
+
+.stage-turn__second {
+  color: var(--color-accent-green-bright);
+  opacity: 0;
+  transform: translateY(var(--spacing-lg));
+  transition:
+    opacity 520ms ease,
+    transform 520ms ease;
+}
+
+.stage-turn__cursor {
+  display: inline-block;
+  width: 0.55ch;
+  height: 0.85em;
+  margin-left: var(--spacing-sm);
+  background: currentColor;
+  opacity: 0;
+  vertical-align: -0.08em;
+}
+
+.stage-turn.revealed .stage-turn__third {
+  opacity: 0.25;
+  filter: blur(calc(var(--spacing-xs) / 2));
+}
+
+.stage-turn.revealed .stage-turn__redaction {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.stage-turn.revealed .stage-turn__second {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stage-turn.revealed .stage-turn__cursor {
+  opacity: 1;
+}
+
+@keyframes stage-cursor-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-turn.revealed .stage-turn__cursor {
+    animation: stage-cursor-blink 1s steps(2, end) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-turn__third {
+    opacity: 0.25;
+    filter: none;
+    transition: none;
+  }
+
+  .stage-turn__redaction {
+    opacity: 0;
+    transform: scaleX(0);
+    transition: none;
+  }
+
+  .stage-turn__second {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .stage-turn__cursor {
+    opacity: 1;
+  }
 }
 
 .stage-join {
@@ -116,7 +231,7 @@
 }
 
 .stage-join__title {
-  max-width: 760px;
+  max-width: calc(var(--spacing-5xl) * 12);
   margin: 0;
   color: var(--color-accent-green);
 }
@@ -128,16 +243,32 @@
   margin-top: var(--spacing-4xl);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25rem) {
   .stage-section {
     min-height: auto;
     padding: var(--spacing-4xl) var(--spacing-2xl);
   }
 
   .stage-manifesto,
-  .stage-turn,
   .stage-join {
     min-height: 80vh;
+  }
+
+  .stage-turn {
+    min-height: 100vh;
+  }
+
+  .stage-turn__sticky {
+    position: static;
+    min-height: 100vh;
+    padding: var(--spacing-4xl) var(--spacing-2xl);
+  }
+
+  .stage-manifesto__quote,
+  .evidence-card h3,
+  .stage-turn__second,
+  .stage-join__title {
+    overflow-wrap: anywhere;
   }
 
   .stage-section__head {
