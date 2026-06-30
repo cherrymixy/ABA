@@ -192,7 +192,8 @@ a {
   height: 198px;
   margin: 0;
   color: var(--color-text-muted);
-  writing-mode: vertical-rl;
+  line-height: 1.05;
+  text-align: center;
 }
 
 .hero-rail__barcode {
