@@ -24,7 +24,7 @@
               <p class="hero-copy__name t-lead"><svg class="hero-globe" viewBox="0 0 30 45" aria-hidden="true" focusable="false"><circle cx="15" cy="22.5" r="12"></circle><path d="M3 22.5h24M5.5 16h19M5.5 29h19"></path><path d="M15 10.5c3.2 3 5 7.2 5 12s-1.8 9-5 12M15 10.5c-3.2 3-5 7.2-5 12s1.8 9 5 12"></path></svg>ANTI BROCCOLI ASSOCIATION</p>
               <p class="hero-copy__tagline t-lead">WE'VE BEEN WATCHING BROCCOLI<br>FOR 18 YEARS.</p>
               <div class="hero-copy__rule" aria-hidden="true"></div>
-              <a class="hero-join t-lead" href="#join"><span>Join in</span></a>
+              <a class="hero-join t-lead" href="#join-check"><span>Join in</span></a>
             </div>
 
             <div class="hero-corner-frame" aria-hidden="true"></div>
@@ -173,7 +173,7 @@
                 <p class="t-caption">ANONYMOUS ONLY</p>
               </div>
 
-              <div class="join-step is-active" data-join-step="challenge">
+              <div id="join-check" class="join-step is-active" data-join-step="challenge">
                 <p class="join-prompt t-title">당신은 로봇이 아닌가요?</p>
                 <p class="join-copy t-body">무엇이 가장 의심스럽나요. 틀린 선택은 기록되지 않는다. 아직은.</p>
 
@@ -210,18 +210,18 @@
                 <p class="join-feedback t-caption" data-join-feedback role="status"></p>
               </div>
 
-              <form class="join-step join-form" data-join-step="nickname" hidden>
+              <form id="join-nickname" class="join-step join-form" data-join-step="nickname" hidden>
                 <p class="join-prompt t-title">익명 확인됨.</p>
                 <p class="join-copy t-body">닉네임만 남기십시오. 나머지는 이미 충분합니다.</p>
-                <label class="join-label t-caption" for="join-nickname">NICKNAME</label>
+                <label class="join-label t-caption" for="join-nickname-input">NICKNAME</label>
                 <div class="join-form__row">
-                  <input id="join-nickname" class="join-input t-body" name="nickname" type="text" autocomplete="nickname" maxlength="18" required>
+                  <input id="join-nickname-input" class="join-input t-body" name="nickname" type="text" autocomplete="nickname" maxlength="18" required>
                   <button class="join-submit t-caption" type="submit">가입 신청</button>
                 </div>
                 <button class="join-back t-caption" type="button" data-join-back>표본 다시 보기</button>
               </form>
 
-              <div class="join-step join-complete" data-join-step="complete" hidden>
+              <div id="join-complete" class="join-step join-complete" data-join-step="complete" hidden>
                 <p class="join-prompt t-title">접수 완료.</p>
                 <p class="join-copy t-body"><span data-join-alias></span> 님은 지금부터 익명입니다.</p>
                 <p class="join-receipt t-caption">WELCOME, VISITOR. YOU WERE NOT SUPPOSED TO BE HERE.</p>

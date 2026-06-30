@@ -6,6 +6,8 @@ const heroSize = {
   top: 68,
   left: 55,
 };
+const memberCountStorageKey = "aba-member-count";
+const baseMemberCount = 1;
 
 function setHeroScale() {
   if (!heroShell) return;
@@ -127,6 +129,41 @@ function formatConsoleTimestamp(date) {
   return `${value.year}/${value.month}/${value.day} ${value.hour}:${value.minute}:${value.second}`;
 }
 
+function readMemberCount() {
+  try {
+    const count = Number(window.localStorage.getItem(memberCountStorageKey));
+
+    if (Number.isFinite(count) && count >= baseMemberCount) {
+      return count;
+    }
+  } catch {
+    return baseMemberCount;
+  }
+
+  return baseMemberCount;
+}
+
+function saveMemberCount(count) {
+  try {
+    window.localStorage.setItem(memberCountStorageKey, String(count));
+  } catch {
+    // Ignore storage failures; the live counter still updates for this page view.
+  }
+}
+
+function renderMemberCount(count) {
+  document.querySelectorAll("[data-member-count]").forEach((node) => {
+    node.textContent = String(count);
+  });
+}
+
+function incrementMemberCount() {
+  const nextCount = readMemberCount() + 1;
+
+  saveMemberCount(nextCount);
+  renderMemberCount(nextCount);
+}
+
 function updateConsoleLive() {
   const now = new Date();
   const stamp = formatConsoleTimestamp(now);
@@ -136,11 +173,10 @@ function updateConsoleLive() {
     node.setAttribute("datetime", now.toISOString());
   });
 
-  document.querySelectorAll("[data-member-count]").forEach((node) => {
-    node.textContent = "1";
-  });
+  renderMemberCount(readMemberCount());
 }
 
 mountConsole();
 updateConsoleLive();
+window.addEventListener("aba:member-joined", incrementMemberCount);
 window.setInterval(updateConsoleLive, 1000);

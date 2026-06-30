@@ -183,20 +183,66 @@ function initJoinFlow() {
   const options = Array.from(document.querySelectorAll("[data-suspect]"));
   const feedback = document.querySelector("[data-join-feedback]");
   const nicknameForm = document.querySelector("[data-join-step='nickname']");
-  const nicknameInput = document.querySelector("#join-nickname");
+  const nicknameInput = document.querySelector("#join-nickname-input");
   const backButton = document.querySelector("[data-join-back]");
   const aliasTarget = document.querySelector("[data-join-alias]");
   const steps = Array.from(document.querySelectorAll("[data-join-step]"));
+  const joinHashes = {
+    "#join-check": "challenge",
+    "#join-nickname": "nickname",
+    "#join-complete": "complete",
+  };
 
-  if (!startButton || !panel || !options.length || !nicknameForm || !nicknameInput) {
+  if (
+    !startButton ||
+    !panel ||
+    !options.length ||
+    !feedback ||
+    !nicknameForm ||
+    !nicknameInput ||
+    !aliasTarget
+  ) {
     return;
   }
+
+  const scrollToJoin = () => {
+    if (lenis) {
+      lenis.scrollTo("#join");
+      return;
+    }
+
+    document.querySelector("#join")?.scrollIntoView({ block: "start" });
+  };
 
   const showStep = (name) => {
     steps.forEach((step) => {
       step.hidden = step.dataset.joinStep !== name;
       step.classList.toggle("is-active", step.dataset.joinStep === name);
     });
+  };
+
+  const goToJoinPage = (name) => {
+    const hash = Object.entries(joinHashes).find((entry) => entry[1] === name)?.[0];
+
+    panel.hidden = false;
+    showStep(name);
+    scrollToJoin();
+
+    if (hash && window.location.hash !== hash) {
+      window.history.pushState(null, "", hash);
+    }
+  };
+
+  const syncJoinPageFromHash = () => {
+    const step = joinHashes[window.location.hash];
+
+    if (!step) {
+      return;
+    }
+
+    panel.hidden = false;
+    showStep(step);
+    scrollToJoin();
   };
 
   const setSelectedOption = (selectedOption) => {
@@ -209,7 +255,6 @@ function initJoinFlow() {
   };
 
   startButton.addEventListener("click", () => {
-    panel.hidden = false;
     feedback.classList.remove("is-approved");
     feedback.textContent = "";
     nicknameInput.value = "";
@@ -218,7 +263,7 @@ function initJoinFlow() {
       option.classList.remove("is-selected", "is-rejected");
       option.setAttribute("aria-pressed", "false");
     });
-    showStep("challenge");
+    goToJoinPage("challenge");
     options[0].focus();
   });
 
@@ -235,7 +280,7 @@ function initJoinFlow() {
 
       feedback.classList.add("is-approved");
       feedback.textContent = "일치. 익명 접수 창을 엽니다.";
-      showStep("nickname");
+      goToJoinPage("nickname");
       nicknameInput.focus();
     });
   });
@@ -243,7 +288,7 @@ function initJoinFlow() {
   backButton?.addEventListener("click", () => {
     feedback.classList.remove("is-approved");
     feedback.textContent = "";
-    showStep("challenge");
+    goToJoinPage("challenge");
     options[0].focus();
   });
 
@@ -264,8 +309,13 @@ function initJoinFlow() {
     }
 
     aliasTarget.textContent = nickname;
-    showStep("complete");
+    window.dispatchEvent(new CustomEvent("aba:member-joined", { detail: { nickname } }));
+    goToJoinPage("complete");
   });
+
+  window.addEventListener("hashchange", syncJoinPageFromHash);
+  window.addEventListener("popstate", syncJoinPageFromHash);
+  syncJoinPageFromHash();
 }
 
 initLenis();
