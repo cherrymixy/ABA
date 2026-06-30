@@ -9,10 +9,11 @@ const heroSize = {
 function setHeroScale() {
   if (!heroShell) return;
 
-  const scale = Math.min(
+  const fitScale = Math.min(
     (window.innerWidth - heroSize.left) / (heroSize.width - heroSize.left),
     (window.innerHeight - heroSize.top) / (heroSize.height - heroSize.top),
   );
+  const scale = Math.min(1, fitScale);
 
   heroShell.style.setProperty("--hero-scale", scale.toFixed(4));
 }
