@@ -11,6 +11,64 @@ const revealSelectors = [
 
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+let lenis = null;
+let lenisFrame = 0;
+
+function startLenis() {
+  if (lenis || reducedMotionQuery.matches || !window.Lenis) {
+    return;
+  }
+
+  lenis = new window.Lenis({
+    anchors: true,
+  });
+
+  function raf(time) {
+    if (!lenis) {
+      return;
+    }
+
+    lenis.raf(time);
+    lenisFrame = window.requestAnimationFrame(raf);
+  }
+
+  lenisFrame = window.requestAnimationFrame(raf);
+}
+
+function stopLenis() {
+  if (!lenis) {
+    return;
+  }
+
+  lenis.destroy();
+  lenis = null;
+
+  if (lenisFrame) {
+    window.cancelAnimationFrame(lenisFrame);
+    lenisFrame = 0;
+  }
+}
+
+function initLenis() {
+  startLenis();
+
+  const handleMotionPreferenceChange = (event) => {
+    if (event.matches) {
+      stopLenis();
+      return;
+    }
+
+    startLenis();
+  };
+
+  if ("addEventListener" in reducedMotionQuery) {
+    reducedMotionQuery.addEventListener("change", handleMotionPreferenceChange);
+    return;
+  }
+
+  reducedMotionQuery.addListener(handleMotionPreferenceChange);
+}
+
 function installRevealStyles() {
   if (document.getElementById("stage-reveal-styles")) {
     return;
@@ -119,5 +177,6 @@ function initTurn() {
   observer.observe(turn);
 }
 
+initLenis();
 initReveal();
 initTurn();
