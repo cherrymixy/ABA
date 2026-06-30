@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="styles/stage.css">
   </head>
   <body>
-    <main>
+    <div class="site-shell">
       <section class="hero-shell" aria-labelledby="hero-title">
         <div class="hero-shell__canvas">
           <div class="hero-stage-plane">
@@ -77,8 +77,128 @@
           </aside>
         </div>
       </section>
-      <span id="join" class="hero-join-target" aria-hidden="true"></span>
-    </main>
+      <section class="console" aria-label="ABA console">
+        <aside class="console-sidebar console-sidebar--left" aria-label="Console navigation">
+          <div class="console-brand">
+            <p class="console-brand__title">ABA</p>
+            <p class="console-brand__name">ANTI BROCCOLI<br>ASSOCIATION</p>
+            <svg class="console-brand__globe" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+              <circle cx="15" cy="15" r="12"></circle>
+              <path d="M3 15h24M5.5 9h19M5.5 21h19"></path>
+              <path d="M15 3c3.2 3 5 7.2 5 12s-1.8 9-5 12M15 3c-3.2 3-5 7.2-5 12s1.8 9 5 12"></path>
+            </svg>
+          </div>
+
+          <nav class="console-nav" aria-label="Locked sections">
+            <button class="console-nav__item is-active" type="button" aria-current="page"><span>HOME</span><span aria-hidden="true">→</span></button>
+            <button class="console-nav__item" type="button" data-locked disabled>ARCHIVE</button>
+            <button class="console-nav__item" type="button" data-locked disabled>CASES</button>
+            <button class="console-nav__item" type="button" data-locked disabled>EVIDENCE</button>
+            <button class="console-nav__item" type="button" data-locked disabled>FORUM</button>
+            <button class="console-nav__item" type="button" data-locked disabled>ABOUT</button>
+          </nav>
+
+          <span class="console-rule console-rule--left" aria-hidden="true"></span>
+
+          <div class="console-status">
+            <p class="console-status__line"><span aria-hidden="true">■</span> DATABASE STATUS<br><span class="console-status__online">ONLINE</span></p>
+            <p class="console-status__label">LAST UPDATE<br><time data-live-time datetime=""></time></p>
+          </div>
+
+          <figure class="console-patient">
+            <img src="assets/left_broccoli.png" alt="">
+          </figure>
+        </aside>
+
+        <main class="stage console-stage" aria-label="Story stage">
+          <section class="stage-section stage-manifesto" aria-labelledby="stage-manifesto-title">
+            <p class="stage-kicker t-caption">MANIFESTO / 001</p>
+            <h2 id="stage-manifesto-title" class="stage-manifesto__quote t-display">세상은 브로콜리를 의심하지 않는다.<br>그래서, 우리가 의심한다.</h2>
+            <p class="stage-manifesto__note t-body">이 문서는 소개가 아니다. 발견 기록이다.</p>
+          </section>
+
+          <section class="stage-section stage-evidence" aria-labelledby="stage-evidence-title">
+            <div class="stage-section__head">
+              <p class="stage-kicker t-caption">EVIDENCE / 002</p>
+              <h2 id="stage-evidence-title" class="t-title">의혹 사다리</h2>
+            </div>
+            <div class="evidence-grid">
+              <article class="evidence-card">
+                <p class="evidence-card__index t-caption">FILE 01</p>
+                <h3 class="t-lead">나무처럼 생겼지만, 나무가 아니다.</h3>
+              </article>
+              <article class="evidence-card">
+                <p class="evidence-card__index t-caption">FILE 02</p>
+                <h3 class="t-lead">구조가 가장 복잡한데, 아무도 묻지 않는다.</h3>
+              </article>
+              <article class="evidence-card">
+                <p class="evidence-card__index t-caption">FILE 03</p>
+                <h3 class="t-lead">급식·냉동·방치 — 그래도 안 죽는다.</h3>
+              </article>
+              <article class="evidence-card">
+                <p class="evidence-card__index t-caption">FILE 04</p>
+                <h3 class="t-lead">"건강"은 커버스토리다.</h3>
+              </article>
+              <article class="evidence-card">
+                <p class="evidence-card__index t-caption">FILE 05</p>
+                <h3 class="t-lead">모두 똑같이 생겼다. 어쩌면, 하나뿐이다.</h3>
+              </article>
+              <article class="evidence-card evidence-card--locked">
+                <p class="evidence-card__index t-caption">FILE 06</p>
+                <h3 class="t-lead">잠금 · 회원 전용</h3>
+              </article>
+            </div>
+          </section>
+
+          <section class="stage-section stage-turn" aria-labelledby="stage-turn-title">
+            <p class="stage-kicker t-caption">THE TURN / RESERVED</p>
+            <h2 id="stage-turn-title" class="t-title">검열 해제 대기 중</h2>
+          </section>
+
+          <section id="join" class="stage-section stage-join" aria-labelledby="stage-join-title">
+            <p class="stage-kicker t-caption">JOIN / 004</p>
+            <h2 id="stage-join-title" class="stage-join__title t-display">당신은 편식한 게 아니었다.</h2>
+            <a class="stage-join__button hero-join t-lead" href="#join"><span>Join in</span></a>
+          </section>
+        </main>
+
+        <aside class="console-sidebar console-sidebar--right" aria-label="Live console feed">
+          <section class="console-live-feed">
+            <h2>LIVE FEED</h2>
+            <p class="console-live-feed__source">CAM_03<br>SCHOOL_CAFETERIA_02</p>
+            <svg class="console-live-feed__icon" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+              <circle cx="15" cy="15" r="14"></circle>
+              <path d="M15 6v18M6 15h18M9 9l12 12M21 9 9 21"></path>
+              <circle cx="15" cy="15" r="2"></circle>
+            </svg>
+            <img class="console-live-feed__media" src="assets/right_broccoli.png" alt="">
+            <time class="console-live-feed__time" data-live-time datetime=""></time>
+          </section>
+
+          <span class="console-rule console-rule--right-case" aria-hidden="true"></span>
+
+          <section class="console-last-case">
+            <h2>LAST CASE</h2>
+            <p class="console-last-case__case">CASE #173</p>
+            <div class="console-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span><span></span></div>
+            <p class="console-last-case__text">어제 엄마가 브로콜리를 줬어요.<br>그저께도 줬거든요.<br>자가 번식 중인 걸까요?</p>
+            <p class="console-last-case__date">2026/06/28</p>
+            <span class="console-case-arrow" aria-hidden="true">→</span>
+          </section>
+
+          <img class="console-member-card" src="assets/right_logo.png" alt="ABA member card">
+
+          <span class="console-rule console-rule--right-members" aria-hidden="true"></span>
+
+          <section class="console-members">
+            <p class="console-members__label">ACTIVE MEMBERS</p>
+            <p class="console-members__count" data-member-count>1</p>
+            <p class="console-members__copy">AND COUNTING...</p>
+            <img class="console-members__figures" src="assets/mans.png" alt="">
+          </section>
+        </aside>
+      </section>
+    </div>
     <script src="scripts/shell.js"></script>
     <script src="scripts/stage.js"></script>
   </body>
