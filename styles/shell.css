@@ -142,6 +142,12 @@ a {
   top: 22px;
   width: 30px;
   height: 30px;
+  color: var(--color-accent-green);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1px;
 }
 
 .hero-rail__code {
@@ -162,8 +168,13 @@ a {
   top: 230px;
   width: 30px;
   height: 45px;
-  object-fit: contain;
+  color: var(--color-text-primary);
+  fill: none;
   opacity: 0.72;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1px;
 }
 
 .hero-rail__tally {
@@ -222,8 +233,12 @@ a {
   top: -11px;
   width: 33px;
   height: 45px;
-  object-fit: contain;
-  opacity: 0.72;
+  color: var(--color-accent-green);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1px;
 }
 
 .hero-copy__tagline {
