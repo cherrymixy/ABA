@@ -245,7 +245,7 @@ function setManifestoProgress(manifesto, progress) {
     (1 + (1 - marks) * 0.02).toFixed(3),
   );
 
-  manifesto.style.setProperty("--manifesto-dim-opacity", (dim * 0.58).toFixed(3));
+  manifesto.style.setProperty("--manifesto-dim-opacity", (dim * 0.66).toFixed(3));
   manifesto.style.setProperty("--manifesto-text-opacity", text.toFixed(3));
   manifesto.style.setProperty(
     "--manifesto-text-y",
