@@ -4,6 +4,7 @@
 
 html {
   background: var(--color-bg-base);
+  scrollbar-width: none;
 }
 
 body {
@@ -11,6 +12,12 @@ body {
   min-width: 320px;
   background: var(--color-bg-base);
   color: var(--color-text-primary);
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
 }
 
 a {
@@ -641,10 +648,9 @@ a {
   background:
     radial-gradient(ellipse at 50% 34%, var(--color-text-muted) 0 20%, transparent 21%),
     radial-gradient(ellipse at 50% 75%, var(--color-text-muted) 0 28%, transparent 29%),
-    radial-gradient(circle, var(--color-bg-base) 0 1px, transparent 1px),
-    url("../assets/face-0");
-  background-position: center, center, 0 0, center;
-  background-size: 100% 100%, 100% 100%, 6px 6px, cover;
+    radial-gradient(circle, var(--color-bg-base) 0 1px, transparent 1px);
+  background-position: center, center, 0 0;
+  background-size: 100% 100%, 100% 100%, 6px 6px;
   opacity: 0.58;
 }
 
@@ -705,10 +711,9 @@ a {
   background:
     linear-gradient(90deg, transparent 0 49%, var(--color-border-hairline) 49% 51%, transparent 51%),
     linear-gradient(transparent 0 49%, var(--color-border-hairline) 49% 51%, transparent 51%),
-    repeating-linear-gradient(0deg, transparent 0 8px, var(--color-border-hairline) 8px 9px),
-    url("../assets/cam03");
+    repeating-linear-gradient(0deg, transparent 0 8px, var(--color-border-hairline) 8px 9px);
   background-position: center;
-  background-size: 100% 100%, 100% 100%, 100% 100%, cover;
+  background-size: 100% 100%, 100% 100%, 100% 100%;
 }
 
 .console-dots {
@@ -823,6 +828,416 @@ a {
   }
 
   .console-stage__dummy {
+    min-height: 100vh;
+  }
+}
+
+.console {
+  grid-template-columns: 186px minmax(0, 1fr) 203px;
+  min-height: 220vh;
+  border-top: 0;
+}
+
+.console-sidebar {
+  display: block;
+  height: 100vh;
+  min-height: 771px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.console-sidebar--left {
+  border-right: 1px solid var(--color-border-hairline);
+}
+
+.console-sidebar--right {
+  border-left: 1px solid var(--color-border-hairline);
+}
+
+.console-brand {
+  position: absolute;
+  left: 21px;
+  top: 25px;
+  display: block;
+  width: 143px;
+  height: 137px;
+}
+
+.console-brand__title {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 143px;
+  margin: 0;
+  color: var(--color-accent-green);
+  font-family: "Teko", sans-serif;
+  font-size: 130px;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -5.2px;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.console-brand__name {
+  position: absolute;
+  right: 0;
+  top: 97px;
+  margin: 0;
+  color: var(--color-accent-green);
+  font-family: "Share Tech Mono", monospace;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.87px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.console-brand__globe {
+  position: absolute;
+  left: 0;
+  top: 119px;
+  width: 16px;
+  height: 16px;
+  color: var(--color-accent-green);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1px;
+}
+
+.console-rule {
+  position: absolute;
+  display: block;
+  height: 0;
+  border-top: 1px solid var(--color-border-hairline);
+}
+
+.console-rule--left {
+  left: 0;
+  top: 178px;
+  width: 186px;
+}
+
+.console-nav {
+  position: absolute;
+  left: 21px;
+  top: 199px;
+  display: flex;
+  width: 143px;
+  flex-direction: column;
+  gap: 0;
+}
+
+.console-nav__item {
+  display: flex;
+  width: 143px;
+  height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-hairline);
+  padding: 0 9px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: "Share Tech Mono", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.32px;
+}
+
+.console-nav__item.is-active {
+  border-color: transparent;
+  background: var(--color-accent-green);
+  color: var(--color-bg-base);
+}
+
+.console-nav__item[data-locked] {
+  color: var(--color-text-primary);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.console-nav__item:disabled {
+  opacity: 0.8;
+}
+
+.console-status {
+  position: absolute;
+  left: 21px;
+  top: 502px;
+  display: block;
+  width: 143px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.console-status__line,
+.console-status__label {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: "Share Tech Mono", monospace;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.33;
+  letter-spacing: -0.2px;
+  opacity: 0.5;
+  white-space: nowrap;
+}
+
+.console-status__line span,
+.console-status__online {
+  color: var(--color-accent-green);
+}
+
+.console-status__label {
+  margin-top: 10px;
+}
+
+.console-patient {
+  position: absolute;
+  left: 0;
+  top: 585px;
+  width: 186px;
+  height: 186px;
+  margin: 0;
+  background: var(--color-bg-raise);
+  overflow: hidden;
+}
+
+.console-patient img {
+  position: absolute;
+  left: 8px;
+  top: 9px;
+  width: 169px;
+  height: 169px;
+  object-fit: contain;
+}
+
+.console-stage {
+  min-height: 220vh;
+  padding: 0;
+  background: var(--color-bg-base);
+}
+
+.console-stage__dummy {
+  display: none;
+}
+
+.console-live-feed h2,
+.console-last-case h2,
+.console-members__label,
+.console-live-feed__source,
+.console-live-feed__time,
+.console-last-case__case,
+.console-last-case__text,
+.console-last-case__date,
+.console-members__copy {
+  position: absolute;
+  margin: 0;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.33;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.console-live-feed h2 {
+  left: 16px;
+  top: 22px;
+  color: var(--color-accent-green);
+  opacity: 0.8;
+}
+
+.console-live-feed__source {
+  left: 16px;
+  top: 48px;
+  color: var(--color-text-primary);
+  opacity: 0.8;
+}
+
+.console-live-feed__icon {
+  position: absolute;
+  right: 17px;
+  top: 22px;
+  width: 30px;
+  height: 30px;
+  color: var(--color-accent-green);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1px;
+}
+
+.console-live-feed__media {
+  position: absolute;
+  left: 16px;
+  top: 80px;
+  width: 169px;
+  height: 129px;
+  margin: 0;
+  border: 0;
+  background: none;
+  object-fit: cover;
+}
+
+.console-live-feed__time {
+  left: 16px;
+  top: 215px;
+  color: var(--color-text-primary);
+  opacity: 0.8;
+}
+
+.console-rule--right-case,
+.console-rule--right-members {
+  left: 0;
+  width: 203px;
+}
+
+.console-rule--right-case {
+  top: 244px;
+}
+
+.console-rule--right-members {
+  top: 607px;
+}
+
+.console-last-case h2 {
+  left: 16px;
+  top: 260px;
+  color: var(--color-accent-green);
+  opacity: 0.8;
+}
+
+.console-last-case__case {
+  left: 16px;
+  top: 286px;
+  color: var(--color-text-primary);
+  opacity: 0.5;
+}
+
+.console-dots {
+  position: absolute;
+  left: 132px;
+  top: 264px;
+  display: flex;
+  gap: 7px;
+  margin: 0;
+}
+
+.console-dots span {
+  width: 3px;
+  height: 3px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+.console-dots .is-active {
+  background: var(--color-accent-green);
+}
+
+.console-last-case__text {
+  left: 16px;
+  top: 305px;
+  color: var(--color-text-primary);
+  opacity: 0.8;
+}
+
+.console-last-case__date {
+  left: 16px;
+  top: 357px;
+  color: var(--color-text-primary);
+  opacity: 0.5;
+}
+
+.console-case-arrow {
+  position: absolute;
+  left: 166px;
+  top: 355px;
+  color: var(--color-text-primary);
+  font-family: "Share Tech Mono", monospace;
+  font-size: 19px;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.console-member-card {
+  position: absolute;
+  left: 17px;
+  top: 467px;
+  display: block;
+  width: 169px;
+  height: 129px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  object-fit: contain;
+}
+
+.console-members__label {
+  left: 16px;
+  top: 619px;
+  color: var(--color-text-primary);
+  opacity: 0.8;
+}
+
+.console-members__count {
+  position: absolute;
+  left: 14px;
+  top: 632px;
+  margin: 0;
+  color: var(--color-accent-green);
+  font-family: "Share Tech Mono", monospace;
+  font-size: 35px;
+  font-weight: 400;
+  line-height: 1.33;
+  letter-spacing: -0.7px;
+  opacity: 0.8;
+}
+
+.console-members__copy {
+  left: 16px;
+  top: 672px;
+  color: var(--color-accent-green);
+  opacity: 0.8;
+}
+
+.console-members__figures {
+  position: absolute;
+  left: 0;
+  top: 662px;
+  display: block;
+  width: 203px;
+  height: 109px;
+  margin: 0;
+  object-fit: cover;
+  mix-blend-mode: color-dodge;
+}
+
+@media (max-width: 900px) {
+  .console {
+    grid-template-columns: 1fr;
+  }
+
+  .console-sidebar {
+    position: static;
+    height: 771px;
+  }
+
+  .console-sidebar--left,
+  .console-sidebar--right {
+    border-right: 0;
+    border-left: 0;
+  }
+
+  .console-stage {
     min-height: 100vh;
   }
 }

@@ -26,84 +26,71 @@ const consoleShell = `
   <section class="console" aria-label="ABA console">
     <aside class="console-sidebar console-sidebar--left" aria-label="Console navigation">
       <div class="console-brand">
-        <svg class="console-brand__mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
-          <circle cx="15" cy="14" r="9"></circle>
-          <circle cx="28" cy="14" r="9"></circle>
-          <circle cx="22" cy="24" r="10"></circle>
-          <path d="M22 28v10M17 38h10"></path>
+        <p class="console-brand__title">ABA</p>
+        <p class="console-brand__name">ANTI BROCCOLI<br>ASSOCIATION</p>
+        <svg class="console-brand__globe" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+          <circle cx="15" cy="15" r="12"></circle>
+          <path d="M3 15h24M5.5 9h19M5.5 21h19"></path>
+          <path d="M15 3c3.2 3 5 7.2 5 12s-1.8 9-5 12M15 3c-3.2 3-5 7.2-5 12s1.8 9 5 12"></path>
         </svg>
-        <div>
-          <p class="console-brand__title t-lead">ABA</p>
-          <p class="console-brand__name t-micro">ANTI BROCCOLI ASSOCIATION</p>
-        </div>
       </div>
 
-      <nav class="console-nav t-caption" aria-label="Locked sections">
-        <button class="console-nav__item is-active" type="button" aria-current="page">HOME</button>
-        <button class="console-nav__item" type="button" data-locked disabled>ARCHIVE <span>[locked]</span></button>
-        <button class="console-nav__item" type="button" data-locked disabled>CASES <span>[locked]</span></button>
-        <button class="console-nav__item" type="button" data-locked disabled>EVIDENCE <span>[locked]</span></button>
-        <button class="console-nav__item" type="button" data-locked disabled>FORUM <span>[locked]</span></button>
-        <button class="console-nav__item" type="button" data-locked disabled>ABOUT <span>[locked]</span></button>
+      <nav class="console-nav" aria-label="Locked sections">
+        <button class="console-nav__item is-active" type="button" aria-current="page"><span>HOME</span><span aria-hidden="true">→</span></button>
+        <button class="console-nav__item" type="button" data-locked disabled>ARCHIVE</button>
+        <button class="console-nav__item" type="button" data-locked disabled>CASES</button>
+        <button class="console-nav__item" type="button" data-locked disabled>EVIDENCE</button>
+        <button class="console-nav__item" type="button" data-locked disabled>FORUM</button>
+        <button class="console-nav__item" type="button" data-locked disabled>ABOUT</button>
       </nav>
 
+      <span class="console-rule console-rule--left" aria-hidden="true"></span>
+
       <div class="console-status">
-        <p class="console-status__line t-caption"><span aria-hidden="true">■</span> DATABASE STATUS: ONLINE</p>
-        <p class="console-status__label t-micro">LAST UPDATE</p>
-        <time class="console-status__time t-micro" data-live-time datetime=""></time>
+        <p class="console-status__line"><span aria-hidden="true">■</span> DATABASE STATUS<br><span class="console-status__online">ONLINE</span></p>
+        <p class="console-status__label">LAST UPDATE<br><time data-live-time datetime=""></time></p>
       </div>
 
       <figure class="console-patient">
-        <div class="console-patient__face" aria-label="Patient zero dotted portrait" role="img"></div>
-        <figcaption class="console-patient__caption t-micro">PATIENT 0 / TRACE LOST</figcaption>
+        <img src="assets/left_broccoli.png" alt="">
       </figure>
     </aside>
 
-    <div class="stage console-stage" role="main" aria-label="Story stage">
-      <div class="console-stage__dummy">
-        <p class="t-caption">STAGE / HOME</p>
-      </div>
-    </div>
+    <div class="stage console-stage" role="main" aria-label="Story stage"></div>
 
     <aside class="console-sidebar console-sidebar--right" aria-label="Live console feed">
-      <section class="console-panel console-live-feed">
-        <div class="console-panel__header">
-          <h2 class="t-caption">LIVE FEED</h2>
-          <span class="console-rec t-micro">REC</span>
-        </div>
-        <p class="console-live-feed__source t-micro">CAM_03 / SCHOOL_CAFETERIA_02</p>
-        <div class="console-live-feed__media" aria-label="School cafeteria camera feed" role="img"></div>
-        <time class="console-live-feed__time t-micro" data-live-time datetime=""></time>
-      </section>
-
-      <section class="console-panel console-last-case">
-        <div class="console-panel__header">
-          <h2 class="t-caption">LAST CASE #173</h2>
-          <span class="console-case-arrow t-caption" aria-hidden="true">→</span>
-        </div>
-        <div class="console-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
-        <p class="console-last-case__text t-body">어제 엄마가 브로콜리를 줬어요. 그저께도 줬거든요. 자가 번식 중인 걸까요?</p>
-        <p class="console-last-case__date t-micro">2026.06.28</p>
-      </section>
-
-      <section class="console-member-card" aria-label="ABA member card">
-        <svg class="console-member-card__mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
-          <circle cx="15" cy="14" r="9"></circle>
-          <circle cx="28" cy="14" r="9"></circle>
-          <circle cx="22" cy="24" r="10"></circle>
-          <path d="M22 28v10M17 38h10"></path>
+      <section class="console-live-feed">
+        <h2>LIVE FEED</h2>
+        <p class="console-live-feed__source">CAM_03<br>SCHOOL_CAFETERIA_02</p>
+        <svg class="console-live-feed__icon" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+          <circle cx="15" cy="15" r="14"></circle>
+          <path d="M15 6v18M6 15h18M9 9l12 12M21 9 9 21"></path>
+          <circle cx="15" cy="15" r="2"></circle>
         </svg>
-        <div>
-          <p class="console-member-card__title t-lead">ABA</p>
-          <p class="console-member-card__meta t-micro">MEMBER CARD / UNISSUED</p>
-        </div>
+        <img class="console-live-feed__media" src="assets/right_broccoli.png" alt="">
+        <time class="console-live-feed__time" data-live-time datetime=""></time>
       </section>
 
-      <section class="console-panel console-members">
-        <p class="console-members__count t-caption">ACTIVE MEMBERS: <span data-member-count>1</span> AND COUNTING</p>
-        <div class="console-members__figures" aria-label="Three anonymous suited members" role="img">
-          <span></span><span></span><span></span>
-        </div>
+      <span class="console-rule console-rule--right-case" aria-hidden="true"></span>
+
+      <section class="console-last-case">
+        <h2>LAST CASE</h2>
+        <p class="console-last-case__case">CASE #173</p>
+        <div class="console-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span><span></span></div>
+        <p class="console-last-case__text">어제 엄마가 브로콜리를 줬어요.<br>그저께도 줬거든요.<br>자가 번식 중인 걸까요?</p>
+        <p class="console-last-case__date">2026/06/28</p>
+        <span class="console-case-arrow" aria-hidden="true">→</span>
+      </section>
+
+      <img class="console-member-card" src="assets/right_logo.png" alt="ABA member card">
+
+      <span class="console-rule console-rule--right-members" aria-hidden="true"></span>
+
+      <section class="console-members">
+        <p class="console-members__label">ACTIVE MEMBERS</p>
+        <p class="console-members__count" data-member-count>1</p>
+        <p class="console-members__copy">AND COUNTING...</p>
+        <img class="console-members__figures" src="assets/mans.png" alt="">
       </section>
     </aside>
   </section>
@@ -137,7 +124,7 @@ function formatConsoleTimestamp(date) {
   }).formatToParts(date);
   const value = Object.fromEntries(parts.map((part) => [part.type, part.value]));
 
-  return `${value.year}.${value.month}.${value.day} ${value.hour}:${value.minute}:${value.second} KST`;
+  return `${value.year}/${value.month}/${value.day} ${value.hour}:${value.minute}:${value.second}`;
 }
 
 function updateConsoleLive() {
