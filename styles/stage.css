@@ -8,13 +8,19 @@
 
 .stage-section {
   position: relative;
-  min-height: 100vh;
+  min-height: 200vh;
   min-width: 0;
-  padding: var(--spacing-5xl);
   border-bottom: thin solid var(--color-border-hairline);
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   z-index: 1;
+}
+
+.stage-hold {
+  position: sticky;
+  top: 0;
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  padding: var(--spacing-5xl);
 }
 
 .stage-kicker {
@@ -24,9 +30,12 @@
 }
 
 .stage-manifesto {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: block;
+}
+
+.stage-evidence,
+.stage-turn {
+  min-height: 220vh;
 }
 
 .stage-manifesto__quote {
@@ -107,7 +116,6 @@
 
 .stage-turn {
   display: block;
-  min-height: 100vh;
   padding: 0;
 }
 
@@ -231,10 +239,8 @@
 }
 
 .stage-join {
-  display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-  justify-content: center;
+  display: block;
+  min-height: 180vh;
 }
 
 .stage-join__title {
@@ -278,8 +284,8 @@
   transform: translateY(-50%) rotate(-10deg) scale(0.82);
   transform-origin: center;
   transition:
-    opacity 180ms steps(2, end),
-    transform 360ms steps(4, end);
+    opacity 420ms ease,
+    transform 640ms ease;
 }
 
 .stage-orbit__frame::before,
@@ -339,17 +345,6 @@
     translateY(var(--stage-orbit-y))
     rotate(var(--stage-orbit-rotate));
   transform-origin: center;
-}
-
-@media (min-width: 56.26rem) and (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-snap-type: y mandatory;
-  }
-
-  .hero-shell {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -673,8 +668,12 @@
 @media (max-width: 56.25rem) {
   .stage-section {
     min-height: auto;
+  }
+
+  .stage-hold {
+    position: static;
+    min-height: auto;
     padding: var(--spacing-4xl) var(--spacing-2xl);
-    scroll-snap-align: none;
   }
 
   .stage-manifesto,

@@ -10,7 +10,6 @@ const revealSelectors = [
 ];
 
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-const desktopStageQuery = window.matchMedia("(min-width: 56.26rem)");
 
 let lenis = null;
 let lenisFrame = 0;
@@ -188,18 +187,29 @@ function initTurn() {
     return;
   }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        turn.classList.toggle("revealed", entry.intersectionRatio > 0.55);
-      });
-    },
-    {
-      threshold: [0, 0.25, 0.55, 0.75, 1],
-    },
-  );
+  let turnFrame = 0;
 
-  observer.observe(turn);
+  function syncTurn() {
+    turnFrame = 0;
+
+    const turnTop = window.scrollY + turn.getBoundingClientRect().top;
+    const range = Math.max(turn.offsetHeight - window.innerHeight, 1);
+    const progress = clamp((window.scrollY - turnTop) / range, 0, 1);
+
+    turn.classList.toggle("revealed", progress > 0.55);
+  }
+
+  function queueTurn() {
+    if (turnFrame) {
+      return;
+    }
+
+    turnFrame = window.requestAnimationFrame(syncTurn);
+  }
+
+  syncTurn();
+  window.addEventListener("scroll", queueTurn, { passive: true });
+  window.addEventListener("resize", queueTurn);
 }
 
 function initStageRhythm() {
@@ -257,81 +267,7 @@ function initStageRhythm() {
   window.addEventListener("resize", queueStageRhythm);
 }
 
-function initStageSnap() {
-  const sections = getStageSections();
-  const hero = document.querySelector(".hero-shell");
-  const targets = [hero, ...sections].filter(Boolean);
-
-  if (!targets.length) {
-    return;
-  }
-
-  let snapTimer = 0;
-  let isSnapping = false;
-
-  function canSnap() {
-    return desktopStageQuery.matches && !reducedMotionQuery.matches;
-  }
-
-  function findNearestTarget() {
-    return targets.reduce((current, target) => {
-      const currentDistance = Math.abs(current.getBoundingClientRect().top);
-      const targetDistance = Math.abs(target.getBoundingClientRect().top);
-
-      return targetDistance < currentDistance ? target : current;
-    }, targets[0]);
-  }
-
-  function snapToNearestTarget() {
-    snapTimer = 0;
-
-    if (!canSnap() || isSnapping) {
-      return;
-    }
-
-    const target = findNearestTarget();
-    const distance = Math.abs(target.getBoundingClientRect().top);
-    const snapRange = window.innerHeight * 0.42;
-
-    if (distance < 2 || distance > snapRange) {
-      return;
-    }
-
-    isSnapping = true;
-
-    if (lenis) {
-      lenis.scrollTo(target, {
-        duration: 0.34,
-        force: true,
-        lock: true,
-      });
-    } else {
-      target.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-
-    window.setTimeout(() => {
-      isSnapping = false;
-    }, 520);
-  }
-
-  function queueStageSnap() {
-    if (!canSnap() || isSnapping) {
-      return;
-    }
-
-    window.clearTimeout(snapTimer);
-    snapTimer = window.setTimeout(snapToNearestTarget, 140);
-  }
-
-  window.addEventListener("scroll", queueStageSnap, { passive: true });
-  window.addEventListener("resize", queueStageSnap);
-}
-
 initLenis();
 initReveal();
 initTurn();
 initStageRhythm();
-initStageSnap();
