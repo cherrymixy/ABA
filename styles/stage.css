@@ -33,16 +33,15 @@
   display: block;
   min-height: 360vh;
   overflow: clip;
-  --manifesto-r2-opacity: 0;
-  --manifesto-r2-y: 6vh;
-  --manifesto-r2-scale: 1.04;
-  --manifesto-r3-opacity: 0;
-  --manifesto-r3-y: 6vh;
-  --manifesto-r3-scale: 1.04;
-  --manifesto-r4-opacity: 0;
-  --manifesto-r4-y: -4vh;
-  --manifesto-r4-scale: 1.04;
+  --manifesto-broccoli-opacity: 0;
+  --manifesto-broccoli-y: -10vh;
+  --manifesto-broccoli-scale: 1.04;
+  --manifesto-marks-opacity: 0;
+  --manifesto-marks-y: -8vh;
+  --manifesto-marks-scale: 1.02;
   --manifesto-dim-opacity: 0;
+  --manifesto-text-opacity: 0;
+  --manifesto-text-y: -6vh;
 }
 
 .stage-evidence,
@@ -58,46 +57,60 @@
   background: var(--color-bg-base);
 }
 
-.stage-manifesto__stack,
-.stage-manifesto__image,
+.stage-manifesto__plate,
+.stage-manifesto__asset,
 .stage-manifesto__dim {
   position: absolute;
-  inset: 0;
 }
 
-.stage-manifesto__stack {
+.stage-manifesto__plate {
+  left: 50%;
+  top: 50%;
   z-index: 0;
+  width: min(100%, calc(100vh * 1619 / 972));
+  aspect-ratio: 1619 / 972;
   background: var(--color-bg-base);
+  transform: translate(-50%, -50%);
 }
 
-.stage-manifesto__image {
+.stage-manifesto__asset {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: fill;
   transform-origin: center;
   will-change: opacity, transform;
 }
 
-.stage-manifesto__image--r1 {
+.stage-manifesto__asset--background {
+  position: absolute;
+  inset: 0;
   opacity: 1;
 }
 
-.stage-manifesto__image--r2 {
-  opacity: var(--manifesto-r2-opacity);
-  transform: translateY(var(--manifesto-r2-y)) scale(var(--manifesto-r2-scale));
+.stage-manifesto__asset--broccoli {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: calc(1536 / 1619 * 100%);
+  opacity: var(--manifesto-broccoli-opacity);
+  transform:
+    translateX(-50%)
+    translateY(var(--manifesto-broccoli-y))
+    scale(var(--manifesto-broccoli-scale));
 }
 
-.stage-manifesto__image--r3 {
-  opacity: var(--manifesto-r3-opacity);
-  transform: translateY(var(--manifesto-r3-y)) scale(var(--manifesto-r3-scale));
-}
-
-.stage-manifesto__image--r4 {
-  opacity: var(--manifesto-r4-opacity);
-  transform: translateY(var(--manifesto-r4-y)) scale(var(--manifesto-r4-scale));
+.stage-manifesto__asset--marks {
+  position: absolute;
+  inset: 0;
+  opacity: var(--manifesto-marks-opacity);
+  transform:
+    translateY(var(--manifesto-marks-y))
+    scale(var(--manifesto-marks-scale));
 }
 
 .stage-manifesto__dim {
+  inset: 0;
   z-index: 1;
   background: var(--color-bg-base);
   opacity: var(--manifesto-dim-opacity);
@@ -106,14 +119,17 @@
 
 .stage-manifesto__prompt {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 0;
-  height: 0;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: min(calc(100% - var(--spacing-5xl)), calc(var(--spacing-5xl) * 14));
   margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  color: var(--color-text-primary);
+  text-align: center;
+  text-shadow: 0 0 var(--spacing-lg) var(--color-bg-base);
+  transform: translate(-50%, calc(-50% + var(--manifesto-text-y)));
+  opacity: var(--manifesto-text-opacity);
+  will-change: opacity, transform;
 }
 
 .stage-manifesto__quote {
@@ -427,16 +443,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .stage-manifesto {
-    --manifesto-r2-opacity: 1;
-    --manifesto-r2-y: 0vh;
-    --manifesto-r2-scale: 1;
-    --manifesto-r3-opacity: 1;
-    --manifesto-r3-y: 0vh;
-    --manifesto-r3-scale: 1;
-    --manifesto-r4-opacity: 1;
-    --manifesto-r4-y: 0vh;
-    --manifesto-r4-scale: 1;
-    --manifesto-dim-opacity: 0.2;
+    --manifesto-broccoli-opacity: 1;
+    --manifesto-broccoli-y: 0vh;
+    --manifesto-broccoli-scale: 1;
+    --manifesto-marks-opacity: 1;
+    --manifesto-marks-y: 0vh;
+    --manifesto-marks-scale: 1;
+    --manifesto-dim-opacity: 0.58;
+    --manifesto-text-opacity: 1;
+    --manifesto-text-y: 0vh;
   }
 
   .stage-orbit__frame {
@@ -773,16 +788,15 @@
   }
 
   .stage-manifesto {
-    --manifesto-r2-opacity: 1;
-    --manifesto-r2-y: 0vh;
-    --manifesto-r2-scale: 1;
-    --manifesto-r3-opacity: 1;
-    --manifesto-r3-y: 0vh;
-    --manifesto-r3-scale: 1;
-    --manifesto-r4-opacity: 1;
-    --manifesto-r4-y: 0vh;
-    --manifesto-r4-scale: 1;
-    --manifesto-dim-opacity: 0.2;
+    --manifesto-broccoli-opacity: 1;
+    --manifesto-broccoli-y: 0vh;
+    --manifesto-broccoli-scale: 1;
+    --manifesto-marks-opacity: 1;
+    --manifesto-marks-y: 0vh;
+    --manifesto-marks-scale: 1;
+    --manifesto-dim-opacity: 0.58;
+    --manifesto-text-opacity: 1;
+    --manifesto-text-y: 0vh;
   }
 
   .stage-manifesto__sticky {

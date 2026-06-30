@@ -220,32 +220,37 @@ function initTurn() {
 }
 
 function setManifestoProgress(manifesto, progress) {
-  const r2 = smoothstep(0.1, 0.25, progress);
-  const r3 = smoothstep(0.3, 0.48, progress);
-  const r4 = smoothstep(0.62, 0.78, progress);
-  const dim = smoothstep(0.72, 0.86, progress);
+  const broccoli = smoothstep(0.12, 0.34, progress);
+  const marks = smoothstep(0.42, 0.62, progress);
+  const dim = smoothstep(0.72, 0.84, progress);
+  const text = smoothstep(0.78, 0.94, progress);
 
-  manifesto.style.setProperty("--manifesto-r2-opacity", r2.toFixed(3));
-  manifesto.style.setProperty("--manifesto-r2-y", `${((1 - r2) * 6).toFixed(2)}vh`);
+  manifesto.style.setProperty("--manifesto-broccoli-opacity", broccoli.toFixed(3));
   manifesto.style.setProperty(
-    "--manifesto-r2-scale",
-    (1 + (1 - r2) * 0.04).toFixed(3),
+    "--manifesto-broccoli-y",
+    `${((1 - broccoli) * -10).toFixed(2)}vh`,
+  );
+  manifesto.style.setProperty(
+    "--manifesto-broccoli-scale",
+    (1 + (1 - broccoli) * 0.04).toFixed(3),
   );
 
-  manifesto.style.setProperty("--manifesto-r3-opacity", r3.toFixed(3));
-  manifesto.style.setProperty("--manifesto-r3-y", `${((1 - r3) * 6).toFixed(2)}vh`);
+  manifesto.style.setProperty("--manifesto-marks-opacity", marks.toFixed(3));
   manifesto.style.setProperty(
-    "--manifesto-r3-scale",
-    (1 + (1 - r3) * 0.04).toFixed(3),
+    "--manifesto-marks-y",
+    `${((1 - marks) * -8).toFixed(2)}vh`,
+  );
+  manifesto.style.setProperty(
+    "--manifesto-marks-scale",
+    (1 + (1 - marks) * 0.02).toFixed(3),
   );
 
-  manifesto.style.setProperty("--manifesto-r4-opacity", r4.toFixed(3));
-  manifesto.style.setProperty("--manifesto-r4-y", `${((1 - r4) * -4).toFixed(2)}vh`);
+  manifesto.style.setProperty("--manifesto-dim-opacity", (dim * 0.58).toFixed(3));
+  manifesto.style.setProperty("--manifesto-text-opacity", text.toFixed(3));
   manifesto.style.setProperty(
-    "--manifesto-r4-scale",
-    (1 + (1 - r4) * 0.03).toFixed(3),
+    "--manifesto-text-y",
+    `${((1 - text) * -6).toFixed(2)}vh`,
   );
-  manifesto.style.setProperty("--manifesto-dim-opacity", (dim * 0.2).toFixed(3));
 }
 
 function initManifestoStack() {
