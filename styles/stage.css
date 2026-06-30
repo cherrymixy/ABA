@@ -241,12 +241,6 @@
   left: auto;
   top: auto;
   margin-top: var(--spacing-4xl);
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-  font: inherit;
-  padding: 0;
-  text-align: left;
 }
 
 .join-terminal[hidden],
@@ -304,6 +298,7 @@
 }
 
 .join-option {
+  appearance: none;
   position: relative;
   display: grid;
   min-height: calc(var(--spacing-5xl) * 3);
@@ -314,7 +309,9 @@
   background: var(--color-bg-base);
   color: var(--color-text-primary);
   cursor: pointer;
+  font: inherit;
   text-align: left;
+  text-decoration: none;
 }
 
 .join-option::before {
@@ -485,6 +482,73 @@
   margin-top: var(--spacing-3xl);
 }
 
+.join-page {
+  min-height: 100vh;
+}
+
+.join-page__shell {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  padding: var(--spacing-5xl);
+}
+
+.join-page__top {
+  display: flex;
+  width: min(100%, calc(var(--spacing-5xl) * 12));
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--spacing-2xl);
+  margin: 0 auto;
+}
+
+.join-page__mark,
+.join-page__meta,
+.join-page__count {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.join-page__mark {
+  color: var(--color-accent-green);
+}
+
+.join-page__meta,
+.join-page__count {
+  color: var(--color-text-muted);
+}
+
+.join-page__count span {
+  color: var(--color-accent-green);
+}
+
+.join-page .join-terminal {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.join-page__actions {
+  display: flex;
+  width: min(100%, calc(var(--spacing-5xl) * 12));
+  gap: var(--spacing-md);
+  margin: var(--spacing-2xl) auto 0;
+}
+
+.join-page__back {
+  border: thin solid var(--color-border-hairline);
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.join-page__back:hover,
+.join-page__back:focus-visible {
+  border-color: var(--color-border-green);
+  color: var(--color-accent-green);
+  outline: none;
+}
+
 @media (max-width: 56.25rem) {
   .stage-section {
     min-height: auto;
@@ -533,6 +597,21 @@
 
   .join-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .join-page__shell {
+    padding: var(--spacing-4xl) var(--spacing-2xl);
+  }
+
+  .join-page__top,
+  .join-page__actions {
+    display: block;
+  }
+
+  .join-page__meta,
+  .join-page__count,
+  .join-page__back + .join-page__back {
+    margin-top: var(--spacing-md);
   }
 }
 

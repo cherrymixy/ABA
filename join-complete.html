@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ABA / Complete</title>
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/shell.css">
+    <link rel="stylesheet" href="styles/stage.css">
+  </head>
+  <body class="join-page">
+    <main class="join-page__shell">
+      <div class="join-page__top">
+        <div>
+          <p class="join-page__mark t-display">ABA</p>
+          <p class="join-page__meta t-caption">ENTRY ACCEPTED</p>
+        </div>
+        <p class="join-page__count t-caption">ACTIVE MEMBERS: <span data-member-count>1</span></p>
+      </div>
+
+      <section class="join-terminal" aria-labelledby="join-complete-title">
+        <div class="join-terminal__header">
+          <p class="t-caption">접수 완료.</p>
+          <p class="t-caption">STEP 03 / 03</p>
+        </div>
+
+        <div class="join-step join-complete">
+          <h1 id="join-complete-title" class="join-prompt t-title">지금부터 익명입니다.</h1>
+          <p class="join-copy t-body"><span data-join-alias></span> 님은 등록되었습니다.</p>
+          <p class="join-receipt t-caption">WELCOME, VISITOR. YOU WERE NOT SUPPOSED TO BE HERE.</p>
+        </div>
+      </section>
+
+      <nav class="join-page__actions" aria-label="Join navigation">
+        <a class="join-page__back t-caption" href="index.html#join">RETURN TO CONSOLE</a>
+      </nav>
+    </main>
+    <script src="scripts/join.js"></script>
+  </body>
+</html>

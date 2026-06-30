@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ABA / Entry Check</title>
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/shell.css">
+    <link rel="stylesheet" href="styles/stage.css">
+  </head>
+  <body class="join-page">
+    <main class="join-page__shell">
+      <div class="join-page__top">
+        <div>
+          <p class="join-page__mark t-display">ABA</p>
+          <p class="join-page__meta t-caption">ENTRY CHECK / ANONYMOUS ONLY</p>
+        </div>
+        <p class="join-page__count t-caption">ACTIVE MEMBERS: <span data-member-count>1</span></p>
+      </div>
+
+      <section class="join-terminal" aria-labelledby="join-check-title">
+        <div class="join-terminal__header">
+          <p class="t-caption">당신은 로봇이 아닌가요?</p>
+          <p class="t-caption">STEP 01 / 03</p>
+        </div>
+
+        <div class="join-step">
+          <h1 id="join-check-title" class="join-prompt t-title">무엇이 가장 의심스럽나요.</h1>
+          <p class="join-copy t-body">정답은 하나다. 정답을 모르는 척하는 것도 기록된다.</p>
+
+          <div class="join-options" role="group" aria-label="무엇이 가장 의심스럽나요">
+            <a class="join-option" href="join-nickname.html" data-suspect="broccoli">
+              <span class="join-option__visual join-option__visual--broccoli" aria-hidden="true"></span>
+              <span class="join-option__index t-caption">01</span>
+              <span class="join-option__label t-lead">브로콜리</span>
+              <span class="join-option__meta t-micro">BRC-003</span>
+            </a>
+
+            <button class="join-option" type="button" data-suspect="pepper">
+              <span class="join-option__visual join-option__visual--pepper" aria-hidden="true"></span>
+              <span class="join-option__index t-caption">02</span>
+              <span class="join-option__label t-lead">피망</span>
+              <span class="join-option__meta t-micro">CLEAR</span>
+            </button>
+
+            <button class="join-option" type="button" data-suspect="tomato">
+              <span class="join-option__visual join-option__visual--tomato" aria-hidden="true"></span>
+              <span class="join-option__index t-caption">03</span>
+              <span class="join-option__label t-lead">토마토</span>
+              <span class="join-option__meta t-micro">CLEAR</span>
+            </button>
+
+            <button class="join-option" type="button" data-suspect="cilantro">
+              <span class="join-option__visual join-option__visual--cilantro" aria-hidden="true"></span>
+              <span class="join-option__index t-caption">04</span>
+              <span class="join-option__label t-lead">고수</span>
+              <span class="join-option__meta t-micro">DISTRACTION</span>
+            </button>
+          </div>
+
+          <p class="join-feedback t-caption" data-join-feedback role="status"></p>
+        </div>
+      </section>
+
+      <nav class="join-page__actions" aria-label="Join navigation">
+        <a class="join-page__back t-caption" href="index.html#join">RETURN TO CONSOLE</a>
+      </nav>
+    </main>
+    <script src="scripts/join.js"></script>
+  </body>
+</html>

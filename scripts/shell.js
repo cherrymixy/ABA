@@ -143,25 +143,10 @@ function readMemberCount() {
   return baseMemberCount;
 }
 
-function saveMemberCount(count) {
-  try {
-    window.localStorage.setItem(memberCountStorageKey, String(count));
-  } catch {
-    // Ignore storage failures; the live counter still updates for this page view.
-  }
-}
-
 function renderMemberCount(count) {
   document.querySelectorAll("[data-member-count]").forEach((node) => {
     node.textContent = String(count);
   });
-}
-
-function incrementMemberCount() {
-  const nextCount = readMemberCount() + 1;
-
-  saveMemberCount(nextCount);
-  renderMemberCount(nextCount);
 }
 
 function updateConsoleLive() {
@@ -178,5 +163,4 @@ function updateConsoleLive() {
 
 mountConsole();
 updateConsoleLive();
-window.addEventListener("aba:member-joined", incrementMemberCount);
 window.setInterval(updateConsoleLive, 1000);
