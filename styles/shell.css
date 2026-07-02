@@ -199,13 +199,12 @@ a {
 .hero-rail__barcode {
   position: absolute;
   left: 15px;
-  top: 732px;
-  width: 200px;
-  height: 27px;
-  background: repeating-linear-gradient(90deg, var(--color-text-muted) 0 2px, var(--color-bg-base) 2px 5px, var(--color-text-primary) 5px 6px, var(--color-bg-base) 6px 10px);
-  opacity: 0.52;
-  transform: rotate(-90deg);
-  transform-origin: left top;
+  top: 731.891px;
+  width: 27.004px;
+  height: 199.791px;
+  background: var(--color-text-primary);
+  -webkit-mask: url("../assets/hero-rail-barcode.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("../assets/hero-rail-barcode.svg") 0 0 / 100% 100% no-repeat;
 }
 
 .hero-copy {
@@ -238,7 +237,7 @@ a {
 .hero-globe {
   position: absolute;
   left: -39px;
-  top: 0;
+  top: 3px;
   width: 33px;
   height: 21px;
   color: var(--color-accent-green);
