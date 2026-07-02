@@ -238,9 +238,9 @@ a {
 .hero-globe {
   position: absolute;
   left: -39px;
-  top: -11px;
+  top: 0;
   width: 33px;
-  height: 45px;
+  height: 21px;
   color: var(--color-accent-green);
   fill: none;
   stroke: currentColor;
