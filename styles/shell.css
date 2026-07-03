@@ -204,6 +204,7 @@ a {
   width: 27px;
   height: 200px;
   object-fit: fill;
+  opacity: 0.5;
 }
 
 .hero-copy {
