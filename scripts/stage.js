@@ -2,8 +2,6 @@ const revealSelectors = [
   ".stage-manifesto .stage-kicker",
   ".stage-manifesto__quote",
   ".stage-manifesto__note",
-  ".stage-evidence .stage-section__head",
-  ".evidence-card",
   ".stage-join .stage-kicker",
   ".stage-join__title",
   ".stage-join__button",
@@ -290,6 +288,75 @@ function initManifestoStack() {
   window.addEventListener("resize", queueManifesto);
 }
 
+function setEvidenceSceneState(scene, progress, isLastScene) {
+  const sceneIn = smoothstep(0, 0.14, progress);
+  const sceneOut = isLastScene ? 1 : 1 - smoothstep(0.82, 1, progress);
+  const sceneOpacity = sceneIn * sceneOut;
+  const media = smoothstep(0.08, 0.28, progress);
+  const title = smoothstep(0.32, 0.52, progress);
+  const body = smoothstep(0.58, 0.78, progress);
+
+  scene.style.setProperty("--scene-opacity", sceneOpacity.toFixed(3));
+  scene.style.setProperty("--media-opacity", media.toFixed(3));
+  scene.style.setProperty("--media-y", `${((1 - media) * 6).toFixed(2)}vh`);
+  scene.style.setProperty(
+    "--media-scale",
+    (1 + (1 - media) * 0.04).toFixed(3),
+  );
+  scene.style.setProperty("--title-opacity", title.toFixed(3));
+  scene.style.setProperty("--title-y", `${((1 - title) * 4).toFixed(2)}vh`);
+  scene.style.setProperty("--body-opacity", body.toFixed(3));
+  scene.style.setProperty("--body-y", `${((1 - body) * 3).toFixed(2)}vh`);
+}
+
+function initEvidenceSequence() {
+  const evidence = document.querySelector(".stage-evidence");
+  const scenes = Array.from(document.querySelectorAll("[data-evidence-scene]"));
+
+  if (!evidence || !scenes.length) {
+    return;
+  }
+
+  if (reducedMotionQuery.matches || compactStageQuery.matches) {
+    evidence.classList.add("is-static");
+    scenes.forEach((scene) => setEvidenceSceneState(scene, 1, true));
+    return;
+  }
+
+  let evidenceFrame = 0;
+
+  function syncEvidence() {
+    evidenceFrame = 0;
+
+    const evidenceTop = window.scrollY + evidence.getBoundingClientRect().top;
+    const range = Math.max(evidence.offsetHeight - window.innerHeight, 1);
+    const progress = clamp((window.scrollY - evidenceTop) / range, 0, 1);
+    const sceneSpan = 1 / scenes.length;
+
+    scenes.forEach((scene, index) => {
+      const localProgress = clamp(
+        (progress - sceneSpan * index) / sceneSpan,
+        0,
+        1,
+      );
+
+      setEvidenceSceneState(scene, localProgress, index === scenes.length - 1);
+    });
+  }
+
+  function queueEvidence() {
+    if (evidenceFrame) {
+      return;
+    }
+
+    evidenceFrame = window.requestAnimationFrame(syncEvidence);
+  }
+
+  syncEvidence();
+  window.addEventListener("scroll", queueEvidence, { passive: true });
+  window.addEventListener("resize", queueEvidence);
+}
+
 function initStageRhythm() {
   const stage = document.querySelector(".stage");
   const sections = getStageSections();
@@ -349,4 +416,5 @@ initLenis();
 initReveal();
 initTurn();
 initManifestoStack();
+initEvidenceSequence();
 initStageRhythm();
