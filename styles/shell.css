@@ -200,11 +200,10 @@ a {
   position: absolute;
   left: 15px;
   bottom: var(--spacing-2xl);
-  width: 27.004px;
-  height: 199.791px;
-  background: var(--color-text-primary);
-  -webkit-mask: url("../assets/hero-rail-barcode.svg?v=2") 0 0 / 100% 100% no-repeat;
-  mask: url("../assets/hero-rail-barcode.svg?v=2") 0 0 / 100% 100% no-repeat;
+  display: block;
+  width: 27px;
+  height: 200px;
+  object-fit: fill;
 }
 
 .hero-copy {
