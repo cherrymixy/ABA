@@ -10,7 +10,6 @@
   position: relative;
   min-height: 200vh;
   min-width: 0;
-  border-bottom: thin solid var(--color-border-hairline);
   z-index: 1;
 }
 
