@@ -266,15 +266,20 @@
   white-space: nowrap;
 }
 
+.evidence-scene--tree .evidence-scene__title span:last-child {
+  font-size: 6.58cqw;
+  line-height: 1.1;
+}
+
 .evidence-scene__body {
   display: flex;
   width: 24.5cqw;
   flex-direction: column;
-  gap: 1.22cqw;
+  gap: 0.78cqw;
   color: var(--evidence-white);
   font-family: "Noto Sans Mono CJK KR", "Apple SD Gothic Neo", monospace;
   font-size: 1.57cqw;
-  line-height: 1.75;
+  line-height: 1.48;
   letter-spacing: -0.04em;
   word-break: keep-all;
   opacity: var(--body-opacity);
@@ -353,14 +358,18 @@
 
 .evidence-scene--cover .evidence-scene__body {
   position: absolute;
-  left: 50.75%;
+  left: 50%;
   top: 77.43%;
-  width: 23.8%;
+  width: 30cqw;
   align-items: center;
-  gap: 1.35cqw;
-  font-size: 1.1cqw;
+  gap: 0.82cqw;
+  font-size: 0.98cqw;
   text-align: center;
   transform: translate(-50%, var(--body-y));
+}
+
+.evidence-scene--cover .evidence-scene__body p {
+  white-space: nowrap;
 }
 
 .evidence-scene--cover .evidence-scene__body::before,

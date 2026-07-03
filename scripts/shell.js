@@ -69,7 +69,7 @@ const consoleShell = `
           <path d="M15 6v18M6 15h18M9 9l12 12M21 9 9 21"></path>
           <circle cx="15" cy="15" r="2"></circle>
         </svg>
-        <img class="console-live-feed__media" src="assets/right_broccoli.png" alt="">
+        <video class="console-live-feed__media" src="assets/right_broccoli.mp4" autoplay muted loop playsinline aria-label="CAM_03 SCHOOL_CAFETERIA_02 live feed"></video>
         <time class="console-live-feed__time" data-live-time datetime=""></time>
       </section>
 
