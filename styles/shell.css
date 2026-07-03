@@ -199,7 +199,7 @@ a {
 .hero-rail__barcode {
   position: absolute;
   left: 15px;
-  top: 731.891px;
+  bottom: var(--spacing-2xl);
   width: 27.004px;
   height: 199.791px;
   background: var(--color-text-primary);
