@@ -64,22 +64,47 @@ function countJoinOnce(token) {
 function initCheckPage() {
   const feedback = document.querySelector("[data-join-feedback]");
   const options = Array.from(document.querySelectorAll("[data-suspect]"));
+  const selectButton = document.querySelector("[data-join-select]");
 
   if (!feedback || !options.length) {
     return;
   }
 
+  let selectedSuspect = "";
+
   options.forEach((option) => {
     option.addEventListener("click", (event) => {
-      if (option.dataset.suspect === "broccoli") {
-        return;
-      }
-
       event.preventDefault();
       options.forEach((node) => node.classList.remove("is-selected", "is-rejected"));
-      option.classList.add("is-rejected");
-      feedback.textContent = "현재 감시 대상이 아닙니다. 다시 보십시오.";
+      option.classList.add("is-selected");
+      selectedSuspect = option.dataset.suspect || "";
+      feedback.textContent = "";
     });
+  });
+
+  if (!selectButton) {
+    return;
+  }
+
+  selectButton.addEventListener("click", () => {
+    if (selectedSuspect === "broccoli") {
+      window.location.href = "join-nickname.html";
+      return;
+    }
+
+    const selectedOption = options.find(
+      (option) => option.dataset.suspect === selectedSuspect,
+    );
+
+    options.forEach((node) => node.classList.remove("is-rejected"));
+
+    if (selectedOption) {
+      selectedOption.classList.add("is-rejected");
+    }
+
+    feedback.textContent = selectedSuspect
+      ? "현재 감시 대상이 아닙니다. 다시 보십시오."
+      : "표본을 먼저 선택하십시오.";
   });
 }
 

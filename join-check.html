@@ -8,63 +8,47 @@
     <link rel="stylesheet" href="styles/shell.css">
     <link rel="stylesheet" href="styles/stage.css">
   </head>
-  <body class="join-page">
-    <main class="join-page__shell">
-      <div class="join-page__top">
-        <div>
-          <p class="join-page__mark t-display">ABA</p>
-          <p class="join-page__meta t-caption">ENTRY CHECK / ANONYMOUS ONLY</p>
-        </div>
-        <p class="join-page__count t-caption">ACTIVE MEMBERS: <span data-member-count>1</span></p>
-      </div>
+  <body class="join-page join-check-page">
+    <main class="join-check" aria-labelledby="join-check-title">
+      <a class="join-check__back" href="index.html#join" aria-label="Return to console">←</a>
+      <span class="join-check__rule" aria-hidden="true"></span>
 
-      <section class="join-terminal" aria-labelledby="join-check-title">
-        <div class="join-terminal__header">
-          <p class="t-caption">당신은 로봇이 아닌가요?</p>
-          <p class="t-caption">STEP 01 / 03</p>
-        </div>
-
-        <div class="join-step">
-          <h1 id="join-check-title" class="join-prompt t-title">무엇이 가장 의심스럽나요.</h1>
-          <p class="join-copy t-body">정답은 하나다. 정답을 모르는 척하는 것도 기록된다.</p>
-
-          <div class="join-options" role="group" aria-label="무엇이 가장 의심스럽나요">
-            <a class="join-option" href="join-nickname.html" data-suspect="broccoli">
-              <span class="join-option__visual join-option__visual--broccoli" aria-hidden="true"></span>
-              <span class="join-option__index t-caption">01</span>
-              <span class="join-option__label t-lead">브로콜리</span>
-              <span class="join-option__meta t-micro">BRC-003</span>
-            </a>
-
-            <button class="join-option" type="button" data-suspect="pepper">
-              <span class="join-option__visual join-option__visual--pepper" aria-hidden="true"></span>
-              <span class="join-option__index t-caption">02</span>
-              <span class="join-option__label t-lead">피망</span>
-              <span class="join-option__meta t-micro">CLEAR</span>
-            </button>
-
-            <button class="join-option" type="button" data-suspect="tomato">
-              <span class="join-option__visual join-option__visual--tomato" aria-hidden="true"></span>
-              <span class="join-option__index t-caption">03</span>
-              <span class="join-option__label t-lead">토마토</span>
-              <span class="join-option__meta t-micro">CLEAR</span>
-            </button>
-
-            <button class="join-option" type="button" data-suspect="cilantro">
-              <span class="join-option__visual join-option__visual--cilantro" aria-hidden="true"></span>
-              <span class="join-option__index t-caption">04</span>
-              <span class="join-option__label t-lead">고수</span>
-              <span class="join-option__meta t-micro">DISTRACTION</span>
-            </button>
+      <section class="join-check__panel">
+        <header class="join-check__header">
+          <div class="join-check__brand" aria-label="ABA">
+            <p class="join-check__mark">ABA</p>
+            <p class="join-check__name">
+              ANTI BROCCOLI<br>
+              <span><svg viewBox="0 0 33 21" aria-hidden="true" focusable="false"><ellipse cx="16.5" cy="10.5" rx="16" ry="10"></ellipse><path d="M0.5 10.5h32M3.2 5.5h26.6M3.2 15.5h26.6"></path><path d="M16.5 0.5c4.2 2.7 6.6 6.2 6.6 10s-2.4 7.3-6.6 10M16.5 0.5c-4.2 2.7-6.6 6.2-6.6 10s2.4 7.3 6.6 10"></path></svg>ASSOCIATION</span>
+            </p>
           </div>
+          <h1 id="join-check-title" class="join-check__prompt">
+            가장 <strong>의심스러운 것</strong>을<br>선택하세요.
+          </h1>
+        </header>
 
-          <p class="join-feedback t-caption" data-join-feedback role="status"></p>
+        <div class="join-check__grid" role="group" aria-label="가장 의심스러운 것">
+          <button class="join-check__option" type="button" data-suspect="carrot" aria-label="당근">
+            <img src="assets/carrot.png" alt="">
+          </button>
+          <button class="join-check__option" type="button" data-suspect="cucumber" aria-label="오이">
+            <img src="assets/Rectangle 18.png" alt="">
+          </button>
+          <button class="join-check__option" type="button" data-suspect="pepper" aria-label="피망">
+            <img src="assets/Rectangle 19.png" alt="">
+          </button>
+          <button class="join-check__option" type="button" data-suspect="broccoli" aria-label="브로콜리">
+            <img src="assets/Rectangle 20.png" alt="">
+          </button>
         </div>
-      </section>
 
-      <nav class="join-page__actions" aria-label="Join navigation">
-        <a class="join-page__back t-caption" href="index.html#join">RETURN TO CONSOLE</a>
-      </nav>
+        <button class="join-check__select" type="button" data-join-select>
+          <span>Select</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <p class="join-feedback t-caption" data-join-feedback role="status"></p>
+      </section>
     </main>
     <script src="scripts/join.js"></script>
   </body>
