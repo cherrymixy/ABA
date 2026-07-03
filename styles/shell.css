@@ -1011,11 +1011,11 @@ a {
 
 .console-patient img {
   position: absolute;
-  left: 8px;
-  top: 9px;
-  width: 169px;
-  height: 169px;
-  object-fit: contain;
+  left: 0;
+  top: 0;
+  width: 186px;
+  height: 186px;
+  object-fit: cover;
 }
 
 .console-stage {
