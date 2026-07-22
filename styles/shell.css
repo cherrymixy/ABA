@@ -30,16 +30,21 @@ a {
   position: relative;
   height: 100vh;
   min-height: 100vh;
+  display: grid;
+  place-items: center;
   overflow: hidden;
   background: var(--color-bg-base);
 }
 
 .hero-shell__canvas {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  width: 1536px;
+  height: 771px;
   overflow: hidden;
   background: var(--color-bg-base);
   isolation: isolate;
+  transform: scale(var(--hero-scale));
+  transform-origin: center center;
 }
 
 .hero-shell__canvas::before {
@@ -59,8 +64,6 @@ a {
   top: 0;
   width: 1536px;
   height: 771px;
-  transform: scale(var(--hero-scale));
-  transform-origin: 55px 68px;
   z-index: 1;
 }
 
@@ -137,7 +140,7 @@ a {
   left: 0;
   top: 0;
   width: 55px;
-  height: 100vh;
+  height: 771px;
   z-index: 8;
   border-right: 1px solid var(--color-border-hairline);
   pointer-events: none;

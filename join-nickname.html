@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,38 +8,48 @@
     <link rel="stylesheet" href="styles/shell.css">
     <link rel="stylesheet" href="styles/stage.css">
   </head>
-  <body class="join-page">
-    <main class="join-page__shell">
-      <div class="join-page__top">
-        <div>
-          <p class="join-page__mark t-display">ABA</p>
-          <p class="join-page__meta t-caption">BROCCOLI CONFIRMED</p>
-        </div>
-        <p class="join-page__count t-caption">ACTIVE MEMBERS: <span data-member-count>1</span></p>
-      </div>
+  <body class="join-page join-check-page">
+    <main class="join-check" aria-labelledby="join-nickname-title">
+      <a class="join-check__back" href="join-check.html" aria-label="Back to specimens">&#8592;</a>
+      <span class="join-check__rule" aria-hidden="true"></span>
 
-      <section class="join-terminal" aria-labelledby="join-nickname-title">
-        <div class="join-terminal__header">
-          <p class="t-caption">익명 확인됨.</p>
-          <p class="t-caption">STEP 02 / 03</p>
-        </div>
-
-        <form class="join-step join-form" action="join-complete.html" method="get" data-join-form>
-          <h1 id="join-nickname-title" class="join-prompt t-title">닉네임만 남기십시오.</h1>
-          <p class="join-copy t-body">나머지는 이미 충분합니다.</p>
-          <label class="join-label t-caption" for="join-nickname-input">NICKNAME</label>
-          <div class="join-form__row">
-            <input id="join-nickname-input" class="join-input t-body" name="nickname" type="text" autocomplete="nickname" maxlength="18" required data-join-nickname>
-            <input name="token" type="hidden" data-join-token>
-            <button class="join-submit t-caption" type="submit">가입 신청</button>
+      <section class="join-check__panel">
+        <header class="join-check__header">
+          <div class="join-check__brand" aria-label="ABA">
+            <p class="join-check__mark">ABA</p>
+            <p class="join-check__name">
+              ANTI BROCCOLI<br>
+              <span><svg viewBox="0 0 33 21" aria-hidden="true" focusable="false"><ellipse cx="16.5" cy="10.5" rx="16" ry="10"></ellipse><path d="M0.5 10.5h32M3.2 5.5h26.6M3.2 15.5h26.6"></path><path d="M16.5 0.5c4.2 2.7 6.6 6.2 6.6 10s-2.4 7.3-6.6 10M16.5 0.5c-4.2 2.7-6.6 6.2-6.6 10s2.4 7.3 6.6 10"></path></svg>ASSOCIATION</span>
+            </p>
           </div>
-        </form>
-      </section>
+          <h1 id="join-nickname-title" class="join-check__prompt t-title">
+            LEAVE ONLY<br><strong>A NICKNAME.</strong>
+          </h1>
+        </header>
 
-      <nav class="join-page__actions" aria-label="Join navigation">
-        <a class="join-page__back t-caption" href="join-check.html">표본 다시 보기</a>
-        <a class="join-page__back t-caption" href="index.html#join">RETURN TO CONSOLE</a>
-      </nav>
+        <div class="join-panel__body">
+          <div class="join-panel__meta">
+            <span>ANONYMITY CONFIRMED</span>
+            <span>STEP 02 / 03</span>
+          </div>
+
+          <p class="join-panel__copy">We already have everything else.</p>
+
+          <form class="join-form" action="join-complete.html" method="get" data-join-form>
+            <label class="join-panel__label" for="join-nickname-input">Nickname</label>
+            <div class="join-panel__row">
+              <input id="join-nickname-input" class="join-panel__input" name="nickname" type="text" autocomplete="nickname" maxlength="18" required data-join-nickname>
+              <input name="token" type="hidden" data-join-token>
+              <button class="join-panel__submit" type="submit"><span>Submit</span><span aria-hidden="true">&#8594;</span></button>
+            </div>
+          </form>
+
+          <nav class="join-panel__actions" aria-label="Join navigation">
+            <a class="join-panel__back" href="join-check.html">Back to specimens</a>
+            <a class="join-panel__back" href="index.html#join">Return to console</a>
+          </nav>
+        </div>
+      </section>
     </main>
     <script src="scripts/join.js"></script>
   </body>

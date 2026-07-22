@@ -12,11 +12,12 @@ const baseMemberCount = 1;
 function setHeroScale() {
   if (!heroShell) return;
 
-  const fitScale = Math.min(
-    (window.innerWidth - heroSize.left) / (heroSize.width - heroSize.left),
-    (window.innerHeight - heroSize.top) / (heroSize.height - heroSize.top),
+  // Scale the whole 1536x771 hero stage to fit the viewport (fill on any
+  // window size, up or down), keeping the design's exact proportions.
+  const scale = Math.min(
+    window.innerWidth / heroSize.width,
+    window.innerHeight / heroSize.height,
   );
-  const scale = Math.min(1, fitScale);
 
   heroShell.style.setProperty("--hero-scale", scale.toFixed(4));
 }
@@ -79,7 +80,7 @@ const consoleShell = `
         <h2>LAST CASE</h2>
         <p class="console-last-case__case">CASE #173</p>
         <div class="console-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span><span></span></div>
-        <p class="console-last-case__text">어제 엄마가 브로콜리를 줬어요.<br>그저께도 줬거든요.<br>자가 번식 중인 걸까요?</p>
+        <p class="console-last-case__text">Mom gave me broccoli yesterday.<br>She gave me some the day before, too.<br>Is it self-replicating?</p>
         <p class="console-last-case__date">2026/06/28</p>
         <span class="console-case-arrow" aria-hidden="true">→</span>
       </section>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,32 +8,41 @@
     <link rel="stylesheet" href="styles/shell.css">
     <link rel="stylesheet" href="styles/stage.css">
   </head>
-  <body class="join-page">
-    <main class="join-page__shell">
-      <div class="join-page__top">
-        <div>
-          <p class="join-page__mark t-display">ABA</p>
-          <p class="join-page__meta t-caption">ENTRY ACCEPTED</p>
-        </div>
-        <p class="join-page__count t-caption">ACTIVE MEMBERS: <span data-member-count>1</span></p>
-      </div>
+  <body class="join-page join-check-page">
+    <main class="join-check" aria-labelledby="join-complete-title">
+      <span class="join-check__rule" aria-hidden="true"></span>
 
-      <section class="join-terminal" aria-labelledby="join-complete-title">
-        <div class="join-terminal__header">
-          <p class="t-caption">접수 완료.</p>
-          <p class="t-caption">STEP 03 / 03</p>
-        </div>
+      <section class="join-check__panel">
+        <header class="join-check__header">
+          <div class="join-check__brand" aria-label="ABA">
+            <p class="join-check__mark">ABA</p>
+            <p class="join-check__name">
+              ANTI BROCCOLI<br>
+              <span><svg viewBox="0 0 33 21" aria-hidden="true" focusable="false"><ellipse cx="16.5" cy="10.5" rx="16" ry="10"></ellipse><path d="M0.5 10.5h32M3.2 5.5h26.6M3.2 15.5h26.6"></path><path d="M16.5 0.5c4.2 2.7 6.6 6.2 6.6 10s-2.4 7.3-6.6 10M16.5 0.5c-4.2 2.7-6.6 6.2-6.6 10s2.4 7.3 6.6 10"></path></svg>ASSOCIATION</span>
+            </p>
+          </div>
+          <h1 id="join-complete-title" class="join-check__prompt t-title">
+            YOU'RE NOW<br><strong>ANONYMOUS.</strong>
+          </h1>
+        </header>
 
-        <div class="join-step join-complete">
-          <h1 id="join-complete-title" class="join-prompt t-title">지금부터 익명입니다.</h1>
-          <p class="join-copy t-body"><span data-join-alias></span> 님은 등록되었습니다.</p>
-          <p class="join-receipt t-caption">WELCOME, VISITOR. YOU WERE NOT SUPPOSED TO BE HERE.</p>
+        <div class="join-panel__body">
+          <div class="join-panel__meta">
+            <span>REGISTRATION COMPLETE</span>
+            <span>STEP 03 / 03</span>
+          </div>
+
+          <p class="join-panel__copy"><span data-join-alias></span> has been registered.</p>
+
+          <p class="join-panel__receipt">WELCOME, VISITOR. YOU WERE NOT SUPPOSED TO BE HERE.</p>
+
+          <p class="join-panel__members">Active members: <span data-member-count>1</span></p>
+
+          <nav class="join-panel__actions" aria-label="Join navigation">
+            <a class="join-panel__back" href="index.html#join">Return to console</a>
+          </nav>
         </div>
       </section>
-
-      <nav class="join-page__actions" aria-label="Join navigation">
-        <a class="join-page__back t-caption" href="index.html#join">RETURN TO CONSOLE</a>
-      </nav>
     </main>
     <script src="scripts/join.js"></script>
   </body>

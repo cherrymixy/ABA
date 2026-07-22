@@ -103,8 +103,8 @@ function initCheckPage() {
     }
 
     feedback.textContent = selectedSuspect
-      ? "현재 감시 대상이 아닙니다. 다시 보십시오."
-      : "표본을 먼저 선택하십시오.";
+      ? "Not currently under surveillance. Look again."
+      : "Select a specimen first.";
   });
 }
 
@@ -127,7 +127,7 @@ function initNicknamePage() {
     const nickname = input.value.trim();
 
     if (!nickname) {
-      input.setCustomValidity("닉네임만 남기십시오.");
+      input.setCustomValidity("Leave only a nickname.");
     }
 
     if (!input.reportValidity()) {
